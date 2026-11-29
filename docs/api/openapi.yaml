@@ -40,6 +40,8 @@ paths:
     post:
       tags: [Client - Authentification]
       summary: Envoyer un code SMS
+      parameters:
+        - $ref: '#/components/parameters/OrgHeader'
       security: []
       requestBody:
         required: true
@@ -50,7 +52,7 @@ paths:
               required: [phone, purpose]
               properties:
                 phone: { $ref: '#/components/schemas/Phone' }
-                purpose: { type: string, enum: [REGISTER, LOGIN, PIN_RESET] }
+                purpose: { type: string, enum: [REGISTER, LOGIN], default: LOGIN }
       responses:
         '202':
           description: Code envoyé (valable 5 minutes)
@@ -71,6 +73,8 @@ paths:
       description: |
         Si le numéro est déjà inscrit, renvoie directement une session.
         Sinon, renvoie un `registrationToken` à utiliser dans `/v1/customer/register`.
+      parameters:
+        - $ref: '#/components/parameters/OrgHeader'
       security: []
       requestBody:
         required: true
@@ -443,6 +447,7 @@ paths:
                 phone: { $ref: '#/components/schemas/Phone' }
       responses:
         '202': { description: Code envoyé }
+        '409': { description: 'Numéro déjà inscrit (PHONE_ALREADY_REGISTERED), aucun SMS envoyé' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
 
   /v1/staff/transactions/quote:
@@ -821,6 +826,12 @@ components:
       bearerFormat: JWT
 
   parameters:
+    OrgHeader:
+      name: X-Ola-Org
+      in: header
+      required: true
+      description: Enseigne de l'app client (ex. ola-latrie)
+      schema: { type: string, example: ola-latrie }
     Cursor:
       name: cursor
       in: query
@@ -872,6 +883,14 @@ components:
           description: Code stable, traduit par les apps
           enum:
             - VALIDATION_FAILED
+            - UNAUTHORIZED
+            - FORBIDDEN
+            - NOT_FOUND
+            - TOO_MANY_REQUESTS
+            - PHONE_ALREADY_REGISTERED
+            - PRODUCT_NOT_FOUND
+            - OCCURRED_AT_INVALID
+            - TRANSACTION_ID_CONFLICT
             - OTP_INVALID
             - OTP_EXPIRED
             - PIN_TOO_WEAK
@@ -938,6 +957,7 @@ components:
         visitCount: { type: integer }
         tier: { $ref: '#/components/schemas/TierProgress' }
         marketingConsent: { type: boolean }
+        qrPayload: { type: string, example: 'OLA1:7f3c9a2e4b8d4f1a9c6e0b12' }
         vehicles:
           type: array
           items:
@@ -986,6 +1006,7 @@ components:
         countsAsVisit: { type: boolean }
         warnings:
           type: array
+          description: Contrôles qui bloqueraient ce passage (ex. VEHICLE_CAP_EXCEEDED)
           items: { type: string }
 
     TransactionCreate:

@@ -37,7 +37,10 @@ Site pilote : **Ola Latrie, Abidjan**. Architecture multi-stations et multi-ense
 - [ ] **Étape 2** : serveur + app pompiste
   - [x] Socle NestJS + PostgreSQL, migration initiale, route `/health`
   - [x] Règles métier codées et testées (litres calculés, points, visites, contrôles, PIN, rapprochement)
-  - [ ] Inscription par OTP, saisie de passage avec PIN, registre de points
+  - [x] Inscription par code SMS (app client et à la pompe), connexion des pompistes
+  - [x] Passage avec PIN client, points, registre, anti-doublon, mode hors ligne, alertes
+  - [x] Espace client : profil, QR code, historique, points
+  - [ ] Fournisseur SMS réel, cadeaux, avis, services et index, back-office
   - [ ] App pompiste Flutter
 - [ ] **Étape 3** : app client + back-office
 - [ ] **Étape 4** : test réel à Ola Latrie
@@ -57,3 +60,25 @@ npm run build && npm start
 ```
 
 Vérifier : `http://localhost:3000/health` doit répondre `{"status":"ok","database":"ok"}`.
+
+Données de démonstration (prix, points et seuils d'EXEMPLE) :
+
+```bash
+npm run db:seed
+```
+
+| Accès | Valeur |
+|---|---|
+| Enseigne (en-tête `X-Ola-Org` de l'app client) | `ola-latrie` |
+| Téléphone de la station (`deviceId`) | `00000000-0000-4000-8000-000000000020` |
+| Pompiste Yao | code `104`, PIN `2580` |
+| Pompiste Mariam | code `105`, PIN `3691` |
+
+En développement, les SMS ne partent pas : les codes s'affichent dans les journaux du serveur.
+
+Tests :
+
+```bash
+npm test            # règles métier
+npm run test:e2e    # parcours complets sur une base PostgreSQL de test (DATABASE_URL_TEST)
+```
