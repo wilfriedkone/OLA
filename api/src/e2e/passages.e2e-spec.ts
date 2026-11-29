@@ -354,6 +354,83 @@ describe('OLA STATION : inscription et passages', () => {
     });
   });
 
+  describe('Espace client : cadeaux, offres, avis', () => {
+    let auth: { Authorization: string };
+    let lastTxId: string;
+
+    beforeAll(async () => {
+      await prisma.otpChallenge.updateMany({ where: { phone: '+2250708451212' }, data: { createdAt: new Date(Date.now() - 3_600_000) } });
+      await http().post('/v1/customer/auth/otp/request').set(ORG).send({ phone: '0708451212' }).expect(202);
+      const login = await http().post('/v1/customer/auth/otp/verify').set(ORG).send({ phone: '0708451212', code: sms.lastCode('+2250708451212') }).expect(200);
+      auth = { Authorization: `Bearer ${login.body.accessToken}` };
+      const history = await http().get('/v1/customer/me/transactions').set(auth).expect(200);
+      lastTxId = history.body.items[0].id;
+    });
+
+    it('montre tout le catalogue, avec les points qui manquent', async () => {
+      const res = await http().get('/v1/customer/rewards').set(auth).expect(200);
+      const byName = Object.fromEntries(res.body.map((r: { name: string }) => [r.name, r]));
+      expect(byName['Boisson offerte']).toMatchObject({ pointsCost: 50, available: true, pointsMissing: 0 });
+      expect(byName['Lavage offert'].available).toBe(false);
+      expect(byName['Lavage offert'].pointsMissing).toBeGreaterThan(0);
+    });
+
+    it('montre les offres et événements de son niveau, pas ceux réservés aux Gold', async () => {
+      const res = await http().get('/v1/customer/announcements').set(auth).expect(200);
+      const titles = res.body.map((a: { title: string }) => a.title);
+      expect(titles).toEqual(expect.arrayContaining(['Match sur grand écran', 'Lavage à -20 % le mardi']));
+      expect(titles).not.toContain('Soirée des membres Gold');
+      const events = await http().get('/v1/customer/announcements').set(auth).query({ kind: 'EVENT' }).expect(200);
+      expect(events.body.every((a: { kind: string }) => a.kind === 'EVENT')).toBe(true);
+    });
+
+    it('enregistre un avis privé, une seule fois par passage, avec alerte si la note est basse', async () => {
+      const res = await http()
+        .post('/v1/customer/reviews')
+        .set(auth)
+        .send({ transactionId: lastTxId, rating: 2, tags: ['proprete'], comment: 'Toilettes fermées.' })
+        .expect(201);
+      expect(res.body).toMatchObject({ rating: 2, status: 'NEW' });
+      const review = await prisma.review.findUniqueOrThrow({ where: { id: res.body.id } });
+      expect(review.attendantId).toBe(DEMO.staff.yao.id);
+      expect(await prisma.fraudAlert.count({ where: { type: 'LOW_RATING', transactionId: lastTxId } })).toBe(1);
+
+      const again = await http().post('/v1/customer/reviews').set(auth).send({ transactionId: lastTxId, rating: 5 }).expect(409);
+      expect(again.body.code).toBe('REVIEW_NOT_ALLOWED');
+
+      const history = await http().get('/v1/customer/me/transactions').set(auth).expect(200);
+      expect(history.body.items.find((t: { id: string }) => t.id === lastTxId).canReview).toBe(false);
+    });
+
+    it('refuse de noter le passage d’un autre client', async () => {
+      const other = await prisma.transaction.findFirstOrThrow({ where: { customer: { firstName: 'Ali' } } });
+      await http().post('/v1/customer/reviews').set(auth).send({ transactionId: other.id, rating: 5 }).expect(404);
+    });
+
+    it('refuse une note hors de 1 à 5, avec un message en français', async () => {
+      const res = await http().post('/v1/customer/reviews').set(auth).send({ transactionId: lastTxId, rating: 6 }).expect(422);
+      expect(res.body.message).toBe('Choisissez une note de 1 à 5');
+    });
+  });
+
+  describe('SMS au client quand un passage hors ligne est refusé', () => {
+    it('prévient le client une seule fois', async () => {
+      const awa = await prisma.customer.findFirstOrThrow({ where: { phone: '+2250708451212' } });
+      const item = { id: randomUUID(), customerId: awa.id, productId: DEMO.products.super, amountXof: 5_000, customerPin: '1111', occurredAt: minutesAgo(20) };
+      const before = sms.sent.filter((m) => m.phone === awa.phone).length;
+
+      await asYao(http().post('/v1/staff/transactions/sync')).send({ items: [item] }).expect(200);
+      const mine = sms.sent.filter((m) => m.phone === awa.phone);
+      expect(mine.length).toBe(before + 1);
+      expect(mine[mine.length - 1].text).toMatch(/Super de 5\u202f000 F .* n'a pas été validé \(code secret incorrect\)/);
+      expect(await prisma.notification.count({ where: { customerId: awa.id, template: 'offline_tx_rejected', status: 'SENT' } })).toBe(1);
+
+      // Renvoi du même passage : pas de second SMS.
+      await asYao(http().post('/v1/staff/transactions/sync')).send({ items: [item] }).expect(200);
+      expect(sms.sent.filter((m) => m.phone === awa.phone).length).toBe(before + 1);
+    });
+  });
+
   describe('Séparation des enseignes', () => {
     it('un pompiste d’Ola Latrie ne voit pas les clients d’une autre enseigne', async () => {
       const other = await prisma.organization.create({ data: { name: 'Autre enseigne', slug: 'autre' } });

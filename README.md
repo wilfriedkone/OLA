@@ -44,6 +44,9 @@ Site pilote : **Ola Latrie, Abidjan**. Architecture multi-stations et multi-ense
   - [x] App pompiste Flutter v0.1 : connexion, identification, inscription express, saisie de la somme, PIN client, hors ligne ([captures](docs/captures/app-pompiste-v0.1.png))
   - [ ] Fichier Android (.apk) : après l'hébergement du serveur
 - [ ] **Étape 3** : app client + back-office
+  - [x] App client Flutter v0.1 : connexion par SMS, inscription, ma carte (QR, points, niveau), historique, avis, cadeaux, offres ([captures](docs/captures/app-client-v0.1.png))
+  - [x] Serveur : cadeaux, offres et événements ciblés par niveau, avis avec alerte au gérant, SMS au client si un passage hors ligne est refusé
+  - [ ] Back-office du gérant
 - [ ] **Étape 4** : test réel à Ola Latrie
 
 ## Démarrer (serveur)

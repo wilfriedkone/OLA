@@ -632,7 +632,7 @@ model Review {
   transactionId  String       @unique @db.Uuid // un avis par passage
   attendantId    String?      @db.Uuid
   rating         Int // 1 à 5
-  tags           String[] // accueil, rapidite, proprete, prix, boutique...
+  tags           String[]     @default([]) // accueil, rapidite, proprete, prix, boutique...
   comment        String?
   status         ReviewStatus @default(NEW)
   handledById    String?      @db.Uuid
@@ -680,8 +680,8 @@ model Announcement {
   conditions       String?
   contact          String?
   /// Ciblage : vide = tout le monde.
-  targetStationIds String[]           @db.Uuid
-  targetTierRanks  Int[]
+  targetStationIds String[]           @default([]) @db.Uuid
+  targetTierRanks  Int[]              @default([])
   /// Le client présente son numéro à l'accueil pour un cadeau (une fois).
   hasClaimableGift Boolean            @default(false)
   notifyOnPublish  Boolean            @default(true)

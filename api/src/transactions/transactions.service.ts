@@ -52,7 +52,7 @@ export interface TransactionResult {
 
 export type CreateOutcome =
   | { kind: 'validated'; created: boolean; result: TransactionResult }
-  | { kind: 'rejected'; stored: boolean; code: ErrorCode; message: string; details?: Record<string, unknown> };
+  | { kind: 'rejected'; stored: boolean; isNew: boolean; code: ErrorCode; message: string; details?: Record<string, unknown> };
 
 const MESSAGES: Record<BlockingCode | 'PIN_INVALID' | 'PIN_LOCKED', string> = {
   CUSTOMER_INACTIVE: "Ce compte client est bloqué. Adressez le client au gérant.",
@@ -365,7 +365,7 @@ export class TransactionsService {
     if (code === 'PIN_INVALID' && typeof details?.attemptsLeft === 'number') {
       message = `${message} Il reste ${details.attemptsLeft} essai(s).`;
     }
-    return { kind: 'rejected', stored: offline, code, message, details };
+    return { kind: 'rejected', stored: offline, isNew: true, code, message, details };
   }
 
   private async alert(
@@ -404,7 +404,7 @@ export class TransactionsService {
       return { kind: 'validated', created: false, result: resultFromStored(tx, tx.product.name, tx.customer.pointsBalance) };
     }
     const code = (tx.rejectionCode ?? 'PIN_INVALID') as ErrorCode;
-    return { kind: 'rejected', stored: true, code, message: MESSAGES[code as BlockingCode] ?? 'Passage refusé.' };
+    return { kind: 'rejected', stored: true, isNew: false, code, message: MESSAGES[code as BlockingCode] ?? 'Passage refusé.' };
   }
 
   private checkOccurredAt(occurredAt: Date, now: Date): void {

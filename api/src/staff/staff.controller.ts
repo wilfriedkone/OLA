@@ -9,6 +9,7 @@ import { CustomersService } from '../customers/customers.service';
 import { LoyaltyService } from '../loyalty/loyalty.service';
 import { OtpService } from '../otp/otp.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { NotificationsService } from '../notifications/notifications.service';
 import { CreateOutcome, TransactionsService } from '../transactions/transactions.service';
 
 const login = z.object({ deviceId: uuid, staffCode: z.string().trim().min(1).max(10), pin });
@@ -58,6 +59,7 @@ export class StaffController {
     private readonly loyalty: LoyaltyService,
     private readonly otp: OtpService,
     private readonly transactions: TransactionsService,
+    private readonly notifications: NotificationsService,
   ) {}
 
   /** Connexion d'un pompiste sur un téléphone de la station (code personnel + PIN). */
@@ -229,6 +231,8 @@ export class StaffController {
       throw e;
     }
     if (outcome.kind === 'rejected') {
+      // Le client est reparti en croyant avoir gagné ses points : on le prévient (une seule fois).
+      if (outcome.stored && outcome.isNew) await this.notifications.offlineTransactionRejected(item.id);
       return { id: item.id, status: 'REJECTED', error: { code: outcome.code, message: outcome.message } };
     }
     return { id: item.id, status: outcome.created ? 'VALIDATED' : 'DUPLICATE', result: outcome.result };

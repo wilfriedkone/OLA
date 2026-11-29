@@ -133,6 +133,51 @@ export async function seed(prisma: PrismaClient): Promise<void> {
       ],
     });
   }
+  // Offres et événements d'EXEMPLE.
+  if ((await prisma.announcement.count({ where: { organizationId: d.orgId } })) === 0) {
+    const match = new Date();
+    match.setUTCDate(match.getUTCDate() + ((6 - match.getUTCDay() + 7) % 7 || 7)); // samedi prochain
+    match.setUTCHours(20, 0, 0, 0);
+    const end = new Date(match.getTime() + 4 * 3_600_000);
+    await prisma.announcement.createMany({
+      data: [
+        {
+          organizationId: d.orgId,
+          kind: 'EVENT',
+          title: 'Match sur grand écran',
+          body: 'Venez suivre le match à la station Ola Latrie. Une boisson offerte aux membres OLA.',
+          startsAt: match,
+          endsAt: end,
+          location: 'Station Ola Latrie, espace boutique',
+          conditions: 'Présentez votre numéro ou votre QR code à l’accueil. Une boisson par membre.',
+          hasClaimableGift: true,
+          status: 'PUBLISHED',
+          createdById: managerId,
+        },
+        {
+          organizationId: d.orgId,
+          kind: 'OFFER',
+          title: 'Lavage à -20 % le mardi',
+          body: 'Tous les mardis, le lavage est à -20 % pour les membres OLA.',
+          conditions: 'Sur présentation du QR code. Non cumulable.',
+          status: 'PUBLISHED',
+          createdById: managerId,
+        },
+        {
+          organizationId: d.orgId,
+          kind: 'EVENT',
+          title: 'Soirée des membres Gold',
+          body: 'Une soirée réservée à nos meilleurs clients, avec cadeaux.',
+          startsAt: match,
+          endsAt: end,
+          targetTierRanks: [3],
+          hasClaimableGift: true,
+          status: 'PUBLISHED',
+          createdById: managerId,
+        },
+      ],
+    });
+  }
   if ((await prisma.reward.count({ where: { organizationId: d.orgId } })) === 0) {
     await prisma.reward.createMany({
       data: [

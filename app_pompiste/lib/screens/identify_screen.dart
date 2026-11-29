@@ -68,7 +68,7 @@ class _IdentifyScreenState extends State<IdentifyScreen> {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
               children: [
-                Text('Qui est le client ?', style: display(28)),
+                Text('Qui est le client\u00a0?', style: display(28)),
                 const SizedBox(height: 18),
                 SizedBox(
                   height: 120,

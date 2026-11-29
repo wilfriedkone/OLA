@@ -104,7 +104,7 @@ void main() {
 
   testWidgets('Gasoil 10 000 F : 13,99 L, 10 points, PIN faux puis bon PIN', (tester) async {
     await start(tester);
-    expect(find.text('Qui est le client ?'), findsOneWidget);
+    expect(find.text('Qui est le client\u00a0?'), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('phone')), '07 08 45 12 12');
     await tester.tap(find.byKey(const Key('search')));
@@ -132,7 +132,7 @@ void main() {
 
     await tester.tap(find.byKey(const Key('nextCustomer')));
     await tester.pumpAndSettle();
-    expect(find.text('Qui est le client ?'), findsOneWidget);
+    expect(find.text('Qui est le client\u00a0?'), findsOneWidget);
     expect(find.textContaining('Awa K.'), findsOneWidget); // derniers passages
   });
 

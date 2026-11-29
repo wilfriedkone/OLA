@@ -1088,6 +1088,9 @@ components:
         imageUrl: { type: [string, 'null'] }
         pointsCost: { type: integer, example: 200 }
         available: { type: boolean, description: Le client a assez de points et remplit les conditions }
+        pointsMissing: { type: integer, description: Points qui manquent (0 si disponible), example: 35 }
+        inStock: { type: boolean }
+        tierRequired: { type: [integer, 'null'], description: Rang de niveau exigé si le client ne l'a pas encore }
 
     Announcement:
       type: object
