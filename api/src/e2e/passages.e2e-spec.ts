@@ -333,6 +333,20 @@ describe('OLA STATION : inscription et passages', () => {
       expect((await prisma.customer.findUniqueOrThrow({ where: { id: ibrahim } })).pointsBalance).toBe(5);
     });
 
+    it('accepte un passage hors ligne désigné par le numéro ou le QR du client', async () => {
+      const awa = await prisma.customer.findFirstOrThrow({ where: { phone: '+2250708451212' } });
+      const base = { productId: DEMO.products.super, amountXof: 2_000, customerPin: '4827', occurredAt: minutesAgo(10) };
+      const res = await asYao(http().post('/v1/staff/transactions/sync'))
+        .send({ items: [
+          { ...base, id: randomUUID(), customerPhone: '07 08 45 12 12' },
+          { ...base, id: randomUUID(), customerQr: `OLA1:${awa.qrToken}` },
+          { ...base, id: randomUUID(), customerPhone: '0799999999' },
+        ] })
+        .expect(200);
+      expect(res.body.results.map((r: { status: string }) => r.status)).toEqual(['VALIDATED', 'VALIDATED', 'REJECTED']);
+      expect(res.body.results[2].error.code).toBe('CUSTOMER_NOT_FOUND');
+    });
+
     it('refuse un passage daté dans le futur', async () => {
       const awa = await prisma.customer.findFirstOrThrow({ where: { phone: '+2250708451212' } });
       const res = await pay(awa.id, DEMO.products.gasoil, 5_000, '4827', { occurredAt: new Date(Date.now() + 3_600_000).toISOString() }).expect(422);

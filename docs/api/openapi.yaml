@@ -985,7 +985,7 @@ components:
 
     TransactionInput:
       type: object
-      required: [customerId, productId, amountXof]
+      required: [productId, amountXof]
       properties:
         customerId: { type: string, format: uuid }
         vehicleId: { type: string, format: uuid }
@@ -1014,7 +1014,10 @@ components:
         - $ref: '#/components/schemas/TransactionInput'
         - type: object
           required: [id, customerPin, occurredAt]
+          description: Le client est désigné par customerId, ou hors ligne par customerPhone ou customerQr.
           properties:
+            customerPhone: { $ref: '#/components/schemas/Phone' }
+            customerQr: { type: string, example: 'OLA1:7f3c9a2e4b8d4f1a9c6e0b12' }
             id:
               type: string
               format: uuid

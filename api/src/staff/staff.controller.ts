@@ -34,13 +34,17 @@ const txBase = z.object({
 });
 const txCreate = txBase.extend({
   id: uuid,
+  // Hors ligne, l'app ne connaît pas l'identifiant du client : elle envoie son numéro ou son QR.
+  customerId: uuid.optional(),
+  customerPhone: ciPhone.optional(),
+  customerQr: z.string().min(1).optional(),
   customerPin: pin,
   paymentMethod: paymentMethod.optional(),
   receiptRef: z.string().max(40).optional(),
   nozzleId: uuid.optional(),
   occurredAt: z.coerce.date(),
   offline: z.boolean().default(false),
-});
+}).refine((t) => t.customerId || t.customerPhone || t.customerQr, 'Indiquez le client (customerId, customerPhone ou customerQr)');
 const txSync = z.object({ items: z.array(txCreate).min(1).max(100) });
 
 const ATTENDANT_ROLES: StaffRole[] = ['ATTENDANT', 'CASHIER', 'MANAGER'];
@@ -185,7 +189,7 @@ export class StaffController {
   @Post('transactions')
   @UseGuards(StaffGuard)
   async create(@Auth() auth: StaffAuth, @Body(new ZodPipe(txCreate)) body: z.infer<typeof txCreate>, @Res({ passthrough: true }) res: Response) {
-    const outcome = await this.transactions.create(auth, body, body.offline);
+    const outcome = await this.transactions.create(auth, await this.withCustomerId(auth, body), body.offline);
     if (outcome.kind === 'rejected') {
       throw new AppError(outcome.code, outcome.message, undefined, outcome.details);
     }
@@ -205,10 +209,17 @@ export class StaffController {
     return { results };
   }
 
+  /** Résout le client désigné par son numéro ou son QR (passages saisis hors ligne). */
+  private async withCustomerId<T extends z.infer<typeof txCreate>>(auth: StaffAuth, tx: T): Promise<T & { customerId: string }> {
+    if (tx.customerId) return { ...tx, customerId: tx.customerId };
+    const customer = await this.customers.findByPhoneOrQr(auth.org, { phone: tx.customerPhone, qr: tx.customerQr });
+    return { ...tx, customerId: customer.id };
+  }
+
   private async syncOne(auth: StaffAuth, item: z.infer<typeof txCreate>) {
     let outcome: CreateOutcome;
     try {
-      outcome = await this.transactions.create(auth, item, true);
+      outcome = await this.transactions.create(auth, await this.withCustomerId(auth, item), true);
     } catch (e) {
       if (e instanceof AppError) {
         // Passage impossible à enregistrer (client inconnu, date invalide…) : l'app ne doit plus le renvoyer.
