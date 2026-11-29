@@ -129,6 +129,7 @@ export class StaffController {
         validTo: r.validTo,
       })),
       vehicleLiterCaps: settings.vehicleLiterCaps,
+      requireOtpOnAssistedSignup: settings.requireOtpOnAssistedSignup,
       rewards: rewards.map((r) => ({ id: r.id, name: r.name, pointsCost: r.pointsCost })),
     };
   }
