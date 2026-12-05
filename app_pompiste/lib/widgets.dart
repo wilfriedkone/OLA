@@ -111,8 +111,11 @@ class NetworkBadge extends StatelessWidget {
 
 /// Carte client (fond ambre clair).
 class CustomerCard extends StatelessWidget {
-  const CustomerCard({super.key, required this.customer});
+  const CustomerCard({super.key, required this.customer, this.onGift});
   final CustomerSummary customer;
+
+  /// Affiche un bouton « Cadeau » sous le solde quand le client peut retirer un cadeau.
+  final VoidCallback? onGift;
 
   @override
   Widget build(BuildContext context) {
@@ -146,10 +149,32 @@ class CustomerCard extends StatelessWidget {
               ],
             ),
           ),
-          Text(
-            customer.pointsBalance != null ? '${groupThousands(customer.pointsBalance!)} pts' : 'Hors ligne',
-            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, fontFeatures: tabular),
-          ),
+          Column(crossAxisAlignment: CrossAxisAlignment.end, mainAxisSize: MainAxisSize.min, children: [
+            Text(
+              customer.pointsBalance != null ? '${groupThousands(customer.pointsBalance!)} pts' : 'Hors ligne',
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, fontFeatures: tabular),
+            ),
+            if (onGift != null) ...[
+              const SizedBox(height: 4),
+              Material(
+                color: Ola.amber,
+                borderRadius: BorderRadius.circular(999),
+                child: InkWell(
+                  key: const Key('giveReward'),
+                  borderRadius: BorderRadius.circular(999),
+                  onTap: onGift,
+                  child: const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Icon(Icons.card_giftcard_rounded, size: 16, color: Ola.ink),
+                      SizedBox(width: 4),
+                      Text('Remettre un cadeau', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Ola.ink)),
+                    ]),
+                  ),
+                ),
+              ),
+            ],
+          ]),
         ],
       ),
     );

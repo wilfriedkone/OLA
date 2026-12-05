@@ -13,6 +13,7 @@ import { LoyaltyService } from './loyalty/loyalty.service';
 import { NotificationsService } from './notifications/notifications.service';
 import { OtpService } from './otp/otp.service';
 import { PrismaModule } from './prisma/prisma.module';
+import { RedemptionsService } from './rewards/redemptions.service';
 import { ConsoleSmsService, SmsService } from './sms/sms.service';
 import { StaffController } from './staff/staff.controller';
 import { TransactionsService } from './transactions/transactions.service';
@@ -31,6 +32,7 @@ import { TransactionsService } from './transactions/transactions.service';
     CustomersService,
     TransactionsService,
     NotificationsService,
+    RedemptionsService,
   ],
 })
 export class AppModule {}

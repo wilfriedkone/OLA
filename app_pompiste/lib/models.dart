@@ -131,6 +131,7 @@ class CustomerSummary {
     this.pinLocked = false,
     this.phone,
     this.qr,
+    this.availableRewards = const [],
   });
 
   final String? id;
@@ -146,6 +147,9 @@ class CustomerSummary {
   final String? phone;
   final String? qr;
 
+  /// Cadeaux que le client peut retirer maintenant avec ses points.
+  final List<RewardInfo> availableRewards;
+
   bool get isOffline => id == null;
 
   factory CustomerSummary.fromJson(Map<String, dynamic> j) => CustomerSummary(
@@ -157,7 +161,18 @@ class CustomerSummary {
         vehicleType: j['vehicleType'] as String?,
         vehicleId: j['vehicleId'] as String?,
         pinLocked: j['pinLocked'] as bool? ?? false,
+        availableRewards: [for (final r in (j['availableRewards'] as List? ?? [])) RewardInfo.fromJson((r as Map).cast<String, dynamic>())],
       );
+}
+
+class RedemptionResult {
+  RedemptionResult({required this.rewardName, required this.pointsSpent, required this.newBalance});
+  final String rewardName;
+  final int pointsSpent;
+  final int newBalance;
+
+  factory RedemptionResult.fromJson(Map<String, dynamic> j) =>
+      RedemptionResult(rewardName: j['rewardName'] as String, pointsSpent: j['pointsSpent'] as int, newBalance: j['newBalance'] as int);
 }
 
 class TxResult {

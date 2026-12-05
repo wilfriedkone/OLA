@@ -10,6 +10,7 @@ import { LoyaltyService } from '../loyalty/loyalty.service';
 import { OtpService } from '../otp/otp.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
+import { RedemptionsService } from '../rewards/redemptions.service';
 import { CreateOutcome, TransactionsService } from '../transactions/transactions.service';
 
 const login = z.object({ deviceId: uuid, staffCode: z.string().trim().min(1).max(10), pin });
@@ -46,6 +47,7 @@ const txCreate = txBase.extend({
   occurredAt: z.coerce.date(),
   offline: z.boolean().default(false),
 }).refine((t) => t.customerId || t.customerPhone || t.customerQr, 'Indiquez le client (customerId, customerPhone ou customerQr)');
+const redeem = z.object({ customerId: uuid, rewardId: uuid, customerPin: pin });
 const txSync = z.object({ items: z.array(txCreate).min(1).max(100) });
 
 const ATTENDANT_ROLES: StaffRole[] = ['ATTENDANT', 'CASHIER', 'MANAGER'];
@@ -60,6 +62,7 @@ export class StaffController {
     private readonly otp: OtpService,
     private readonly transactions: TransactionsService,
     private readonly notifications: NotificationsService,
+    private readonly redemptions: RedemptionsService,
   ) {}
 
   /** Connexion d'un pompiste sur un téléphone de la station (code personnel + PIN). */
@@ -198,6 +201,13 @@ export class StaffController {
     }
     res.status(outcome.created ? 201 : 200);
     return outcome.result;
+  }
+
+  /** Remise d'un cadeau contre des points, confirmée par le PIN du client. Nécessite le réseau. */
+  @Post('redemptions')
+  @UseGuards(StaffGuard)
+  async redeem(@Auth() auth: StaffAuth, @Body(new ZodPipe(redeem)) body: z.infer<typeof redeem>) {
+    return this.redemptions.redeem(auth, body);
   }
 
   /** Envoi des passages saisis hors ligne. Un résultat par passage, dans le même ordre. */

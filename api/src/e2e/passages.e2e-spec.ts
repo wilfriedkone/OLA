@@ -431,6 +431,76 @@ describe('OLA STATION : inscription et passages', () => {
     });
   });
 
+  describe('Remise des cadeaux à la pompe', () => {
+    let ali: { id: string; pointsBalance: number };
+    let boisson: string;
+    let lavage: string;
+    const give = (customerId: string, rewardId: string, customerPin = '4827') =>
+      asYao(http().post('/v1/staff/redemptions')).send({ customerId, rewardId, customerPin });
+
+    beforeAll(async () => {
+      ali = await prisma.customer.findFirstOrThrow({ where: { firstName: 'Ali' } }); // 50 points
+      boisson = (await prisma.reward.findFirstOrThrow({ where: { name: 'Boisson offerte' } })).id;
+      lavage = (await prisma.reward.findFirstOrThrow({ where: { name: 'Lavage offert' } })).id;
+    });
+
+    it('refuse un cadeau trop cher pour le solde du client', async () => {
+      const res = await give(ali.id, lavage).expect(422);
+      expect(res.body).toMatchObject({ code: 'INSUFFICIENT_POINTS', message: 'Il manque 150 points au client pour ce cadeau.' });
+    });
+
+    it('refuse un PIN faux sans retirer de points', async () => {
+      const res = await give(ali.id, boisson, '9999').expect(422);
+      expect(res.body).toMatchObject({ code: 'PIN_INVALID', details: { attemptsLeft: 2 } });
+      expect((await prisma.customer.findUniqueOrThrow({ where: { id: ali.id } })).pointsBalance).toBe(50);
+    });
+
+    it('remet le cadeau : points retirés, registre, journal d’audit', async () => {
+      const res = await give(ali.id, boisson).expect(201);
+      expect(res.body).toMatchObject({ rewardName: 'Boisson offerte', pointsSpent: 50, newBalance: 0 });
+      const entry = await prisma.pointsLedgerEntry.findFirstOrThrow({ where: { redemptionId: res.body.redemptionId } });
+      expect(entry).toMatchObject({ type: 'REDEEM', delta: -50, balanceAfter: 0, createdById: DEMO.staff.yao.id });
+      expect(await prisma.auditLog.count({ where: { action: 'reward.redeem', entityId: res.body.redemptionId } })).toBe(1);
+      const sum = await prisma.pointsLedgerEntry.aggregate({ where: { customerId: ali.id }, _sum: { delta: true } });
+      expect(sum._sum.delta).toBe(0);
+      // Le compteur de PIN faux est remis à zéro par le bon PIN.
+      expect((await prisma.customer.findUniqueOrThrow({ where: { id: ali.id } })).pinFailedCount).toBe(0);
+    });
+
+    it('applique le stock et la limite par client', async () => {
+      await prisma.reward.update({ where: { id: boisson }, data: { maxPerCustomer: 1 } });
+      await pay(ali.id, DEMO.products.gasoil, 50_000).expect(201); // +50 pts
+      const limited = await give(ali.id, boisson).expect(422);
+      expect(limited.body.code).toBe('REWARD_UNAVAILABLE');
+      await prisma.reward.update({ where: { id: boisson }, data: { maxPerCustomer: null, stock: 0 } });
+      const empty = await give(ali.id, boisson).expect(422);
+      expect(empty.body.message).toBe('Ce cadeau est épuisé. Prévenez le gérant.');
+      await prisma.reward.update({ where: { id: boisson }, data: { stock: 5 } });
+      await give(ali.id, boisson).expect(201);
+      expect((await prisma.reward.findUniqueOrThrow({ where: { id: boisson } })).stock).toBe(4);
+    });
+
+    it('un pompiste ne peut pas se remettre un cadeau à lui-même', async () => {
+      const yaoClient = await prisma.customer.findFirstOrThrow({ where: { phone: DEMO.staff.yao.phone } });
+      await prisma.customer.update({ where: { id: yaoClient.id }, data: { pointsBalance: 100 } });
+      const res = await give(yaoClient.id, boisson).expect(422);
+      expect(res.body.code).toBe('SELF_CREDIT_FORBIDDEN');
+    });
+
+    it('le client voit le cadeau retiré dans ses mouvements de points', async () => {
+      const awa = await prisma.customer.findFirstOrThrow({ where: { phone: '+2250708451212' } });
+      const before = awa.pointsBalance;
+      await prisma.reward.update({ where: { id: boisson }, data: { stock: null } });
+      await give(awa.id, boisson).expect(201);
+      await prisma.otpChallenge.updateMany({ where: { phone: awa.phone }, data: { createdAt: new Date(Date.now() - 3_600_000) } });
+      await http().post('/v1/customer/auth/otp/request').set(ORG).send({ phone: '0708451212' }).expect(202);
+      const login = await http().post('/v1/customer/auth/otp/verify').set(ORG).send({ phone: '0708451212', code: sms.lastCode(awa.phone) }).expect(200);
+      const points = await http().get('/v1/customer/me/points').set('Authorization', `Bearer ${login.body.accessToken}`).expect(200);
+      expect(points.body.balance).toBe(before - 50);
+      expect(points.body.entries[0]).toMatchObject({ type: 'REDEEM', delta: -50, label: 'Boisson offerte' });
+    });
+  });
+
   describe('Séparation des enseignes', () => {
     it('un pompiste d’Ola Latrie ne voit pas les clients d’une autre enseigne', async () => {
       const other = await prisma.organization.create({ data: { name: 'Autre enseigne', slug: 'autre' } });

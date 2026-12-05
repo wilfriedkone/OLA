@@ -12,11 +12,10 @@ import {
 import { StaffAuth } from '../common/auth';
 import { config } from '../common/config';
 import { AppError, ErrorCode, notFound } from '../common/errors';
-import { verifyPin } from '../common/secrets';
 import { BlockingCode, ControlInput, countsAsVisit, isLateSync, runBlockingControls } from '../domain/controls';
 import { centilitersForAmount, centilitersToDecimalString, decimalToCentiliters } from '../domain/money';
-import { isPinLocked, nextPinState } from '../domain/pin';
 import { pointsForAmount, selectRule } from '../domain/points';
+import { checkCustomerPin } from '../customers/pin-check';
 import { LoyaltyService, OrgSettings } from '../loyalty/loyalty.service';
 import { PrismaService } from '../prisma/prisma.service';
 
@@ -128,25 +127,12 @@ export class TransactionsService {
         if (!identity.ok) return reject(identity.code, identity.details);
 
         // 2. PIN du client.
-        const lock = { failedCount: p.customer.pinFailedCount, lockedUntil: p.customer.pinLockedUntil };
-        if (isPinLocked(lock, now)) return reject('PIN_LOCKED', { lockedUntil: lock.lockedUntil });
-        const pinOk = await verifyPin(p.customer.pinHash, input.customerPin);
-        const next = nextPinState(lock, pinOk, now, p.settings);
-        if (next.failedCount !== lock.failedCount || next.lockedUntil?.getTime() !== lock.lockedUntil?.getTime()) {
-          await db.customer.update({
-            where: { id: p.customer.id },
-            data: { pinFailedCount: next.failedCount, pinLockedUntil: next.lockedUntil },
-          });
-        }
-        if (!pinOk) {
-          if (next.justLocked) {
-            await this.alert(db, staff, 'PIN_FAILED_REPEATED', 'WARNING', { customerId: p.customer.id }, { lockedUntil: next.lockedUntil });
-          }
+        const pinCheck = await checkCustomerPin(db, staff, p.customer, input.customerPin, p.settings, now);
+        if (!pinCheck.ok) {
           if (offline) {
             await this.alert(db, staff, 'OFFLINE_PIN_INVALID', 'WARNING', { customerId: p.customer.id, transactionId: input.id }, {});
           }
-          const attemptsLeft = next.justLocked ? 0 : p.settings.pinMaxAttempts - next.failedCount;
-          return reject(next.justLocked ? 'PIN_LOCKED' : 'PIN_INVALID', { attemptsLeft, lockedUntil: next.lockedUntil });
+          return reject(pinCheck.code, pinCheck.details);
         }
 
         // 3. Prix, plafonds véhicule et journalier.

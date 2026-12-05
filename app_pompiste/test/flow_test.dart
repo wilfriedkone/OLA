@@ -44,7 +44,15 @@ class FakeApi extends Api {
   Future<CustomerSummary> lookup({String? phone, String? qr}) async {
     _net();
     if (phone != '+2250708451212') throw ApiException(404, 'CUSTOMER_NOT_FOUND', 'Aucun client.');
-    return CustomerSummary(id: 'awa', displayName: 'Awa K.', maskedPhone: '07 08 •• •• 12', tier: 'Gold', pointsBalance: 240, vehicleType: 'TAXI');
+    return CustomerSummary(
+      id: 'awa',
+      displayName: 'Awa K.',
+      maskedPhone: '07 08 •• •• 12',
+      tier: 'Gold',
+      pointsBalance: 240,
+      vehicleType: 'TAXI',
+      availableRewards: [RewardInfo(id: 'lavage', name: 'Lavage offert', pointsCost: 200)],
+    );
   }
 
   @override
@@ -64,6 +72,16 @@ class FakeApi extends Api {
 
   @override
   Future<bool> ping() async => !offline;
+
+  final redeemed = <String>[];
+
+  @override
+  Future<RedemptionResult> redeem({required String customerId, required String rewardId, required String customerPin}) async {
+    _net();
+    if (customerPin != '4827') throw ApiException(422, 'PIN_INVALID', 'Code PIN incorrect. Il reste 2 essai(s).');
+    redeemed.add(rewardId);
+    return RedemptionResult(rewardName: 'Lavage offert', pointsSpent: 200, newBalance: 40);
+  }
 }
 
 void main() {
@@ -183,5 +201,30 @@ void main() {
     expect(api.synced.single, containsPair('customerPhone', '+2250708451212'));
     expect(api.synced.single, containsPair('offline', true));
     expect(find.text('En ligne'), findsOneWidget);
+  });
+
+  testWidgets('Remise d’un cadeau : Lavage offert contre 200 points, avec le PIN du client', (tester) async {
+    await start(tester);
+    await tester.enterText(find.byKey(const Key('phone')), '07 08 45 12 12');
+    await tester.tap(find.byKey(const Key('search')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('giveReward')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('giveReward')));
+    await tester.pumpAndSettle();
+    expect(find.text('Solde après'), findsOneWidget);
+    expect(find.text('40 pts'), findsOneWidget);
+
+    await typePin(tester, '9999');
+    expect(find.text('Code PIN incorrect. Il reste 2 essai(s).'), findsOneWidget);
+    expect(api.redeemed, isEmpty);
+
+    await typePin(tester, '4827');
+    expect(find.text('Cadeau remis'), findsOneWidget);
+    expect(api.redeemed, ['lavage']);
+
+    await tester.tap(find.byKey(const Key('redeemDone')));
+    await tester.pumpAndSettle();
+    expect(find.text('Qui est le client\u00a0?'), findsOneWidget);
   });
 }

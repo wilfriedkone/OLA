@@ -8,6 +8,7 @@ import '../models.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'pin_screen.dart';
+import 'redeem_screen.dart';
 
 /// Écran 2 : le pompiste tape la SOMME donnée par le client. Litres et points sont calculés.
 class EntryScreen extends StatefulWidget {
@@ -57,7 +58,19 @@ class _EntryScreenState extends State<EntryScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  CustomerCard(customer: widget.customer),
+                  CustomerCard(
+                    customer: widget.customer,
+                    onGift: widget.customer.availableRewards.isNotEmpty && !widget.customer.isOffline
+                        ? () => Navigator.of(context).push(MaterialPageRoute<void>(
+                              builder: (_) => RedeemScreen(
+                                customerId: widget.customer.id!,
+                                customerName: widget.customer.displayName,
+                                rewards: widget.customer.availableRewards,
+                                balance: widget.customer.pointsBalance,
+                              ),
+                            ))
+                        : null,
+                  ),
                   if (widget.customer.pinLocked) ...[
                     const SizedBox(height: 8),
                     const Text('Compte bloqué quelques minutes après 3 codes faux. Réessayez plus tard.',
@@ -186,3 +199,4 @@ class _PayChip extends StatelessWidget {
     );
   }
 }
+

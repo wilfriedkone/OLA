@@ -545,6 +545,10 @@ paths:
     post:
       tags: [Pompiste - Cadeaux et événements]
       summary: Remettre un cadeau contre des points (PIN du client)
+      description: |
+        Toujours en ligne (hors ligne, deux téléphones pourraient dépenser les mêmes points).
+        Codes d'erreur : INSUFFICIENT_POINTS, REWARD_UNAVAILABLE (épuisé, limite par client, niveau, période),
+        PIN_INVALID, PIN_LOCKED, SELF_CREDIT_FORBIDDEN, CUSTOMER_INACTIVE.
       requestBody:
         required: true
         content:
@@ -565,6 +569,7 @@ paths:
                 type: object
                 properties:
                   redemptionId: { type: string, format: uuid }
+                  rewardName: { type: string, example: Lavage offert }
                   pointsSpent: { type: integer }
                   newBalance: { type: integer }
         '422': { $ref: '#/components/responses/BusinessError' }

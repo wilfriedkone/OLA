@@ -100,6 +100,10 @@ class Api {
   Future<TxResult> createTransaction(Map<String, dynamic> tx) async =>
       TxResult.fromJson(await _send('POST', '/v1/staff/transactions', body: tx));
 
+  /// Remise d'un cadeau, confirmée par le PIN du client.
+  Future<RedemptionResult> redeem({required String customerId, required String rewardId, required String customerPin}) async =>
+      RedemptionResult.fromJson(await _send('POST', '/v1/staff/redemptions', body: {'customerId': customerId, 'rewardId': rewardId, 'customerPin': customerPin}));
+
   /// Envoi des passages hors ligne : un résultat par passage { id, status, result?, error? }.
   Future<List<Map<String, dynamic>>> sync(List<Map<String, dynamic>> items) async {
     final j = await _send('POST', '/v1/staff/transactions/sync', body: {'items': items});
