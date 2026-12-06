@@ -9,7 +9,7 @@ import 'storage.dart';
 import 'theme.dart';
 
 void main() {
-  final state = ClientState(api: Api(AppConfig.apiUrl), store: const SecureStore());
+  final state = ClientState(api: Api(AppConfig.resolvedApiUrl), store: const SecureStore());
   state.load();
   runApp(OlaClientApp(state: state));
 }

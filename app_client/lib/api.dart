@@ -8,7 +8,10 @@ import 'models.dart';
 /// Adresse du serveur et enseigne, fournies à la compilation :
 ///   flutter run --dart-define=API_URL=https://api.exemple.ci --dart-define=ORG=ola-latrie
 class AppConfig {
+  /// « same-origin » : version web servie à la même adresse que le serveur.
   static const apiUrl = String.fromEnvironment('API_URL', defaultValue: 'http://localhost:3000');
+
+  static String get resolvedApiUrl => apiUrl == 'same-origin' ? Uri.base.origin : apiUrl;
   static const org = String.fromEnvironment('ORG', defaultValue: 'ola-latrie');
   static const requestTimeout = Duration(seconds: 10);
 }

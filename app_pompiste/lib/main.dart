@@ -10,7 +10,7 @@ import 'storage.dart';
 import 'theme.dart';
 
 void main() {
-  final state = AppState(api: Api(AppConfig.apiUrl), store: const SecureStore());
+  final state = AppState(api: Api(AppConfig.resolvedApiUrl), store: const SecureStore());
   state.load();
   runApp(OlaPompisteApp(state: state));
 }

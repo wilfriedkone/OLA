@@ -81,6 +81,15 @@ npm run db:seed
 
 En développement, les SMS ne partent pas : les codes s'affichent dans les journaux du serveur.
 
+Démonstration des deux apps à une seule adresse (après `flutter build web` des deux apps avec
+`--base-href /pompiste/` ou `/client/` et `--dart-define=API_URL=same-origin`) :
+
+```bash
+node tools/demo/server.js 8080 3000 <journal-du-serveur.log>
+```
+
+Puis ouvrir `http://localhost:8080/` : liens vers les apps, accès de démonstration et page des codes SMS.
+
 Tests :
 
 ```bash
