@@ -1,7 +1,12 @@
 import { Module } from '@nestjs/common';
 import { APP_FILTER } from '@nestjs/core';
 import { JwtModule } from '@nestjs/jwt';
-import { CustomerGuard, StaffGuard, TokenService } from './common/auth';
+import { AdminAuthController } from './admin/admin-auth.controller';
+import { ConfigurationController } from './admin/configuration.controller';
+import { DashboardController } from './admin/dashboard.controller';
+import { OperationsController } from './admin/operations.controller';
+import { TeamController } from './admin/team.controller';
+import { AdminGuard, CustomerGuard, StaffGuard, TokenService } from './common/auth';
 import { config } from './common/config';
 import { AllExceptionsFilter } from './common/errors';
 import { CustomerAuthController } from './customers/customer-auth.controller';
@@ -20,13 +25,15 @@ import { TransactionsService } from './transactions/transactions.service';
 
 @Module({
   imports: [PrismaModule, JwtModule.register({ secret: config.jwtSecret })],
-  controllers: [HealthController, CustomerAuthController, CustomerMeController, CustomerLoyaltyController, StaffController],
+  controllers: [HealthController, CustomerAuthController, CustomerMeController, CustomerLoyaltyController, StaffController,
+    AdminAuthController, DashboardController, OperationsController, ConfigurationController, TeamController],
   providers: [
     { provide: APP_FILTER, useClass: AllExceptionsFilter },
     { provide: SmsService, useClass: ConsoleSmsService },
     TokenService,
     CustomerGuard,
     StaffGuard,
+    AdminGuard,
     OtpService,
     LoyaltyService,
     CustomersService,

@@ -21,6 +21,7 @@ export const config = {
   customerRefreshTtl: '60d',
   registrationTtl: '15m',
   staffAccessTtl: '12h',
+  adminAccessTtl: '8h',
   otp: {
     length: 6,
     ttlMinutes: 5,

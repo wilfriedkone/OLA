@@ -38,7 +38,16 @@ export interface StaffAuth {
   role: StaffRole;
 }
 
-type Claim = CustomerAuth | CustomerRefresh | RegistrationClaim | StaffAuth;
+/** Gérant ou administrateur connecté au back-office. */
+export interface AdminAuth {
+  typ: 'admin';
+  sub: string; // staffId
+  org: string;
+  station: string | null; // null pour un administrateur d'enseigne
+  role: StaffRole;
+}
+
+type Claim = CustomerAuth | CustomerRefresh | RegistrationClaim | StaffAuth | AdminAuth;
 
 @Injectable()
 export class TokenService {
@@ -52,7 +61,9 @@ export class TokenService {
           ? config.customerRefreshTtl
           : claim.typ === 'registration'
             ? config.registrationTtl
-            : config.staffAccessTtl;
+            : claim.typ === 'admin'
+              ? config.adminAccessTtl
+              : config.staffAccessTtl;
     return this.jwt.sign({ ...claim }, { secret: config.jwtSecret, expiresIn: ttl });
   }
 
@@ -99,3 +110,13 @@ export class StaffGuard implements CanActivate {
 export const Auth = createParamDecorator((_: unknown, ctx: ExecutionContext) => {
   return ctx.switchToHttp().getRequest<{ auth: unknown }>().auth;
 });
+
+@Injectable()
+export class AdminGuard implements CanActivate {
+  constructor(private readonly tokens: TokenService) {}
+  canActivate(ctx: ExecutionContext): boolean {
+    const req = ctx.switchToHttp().getRequest<Request & { auth?: unknown }>();
+    req.auth = this.tokens.verify<AdminAuth>(bearer(req), 'admin');
+    return true;
+  }
+}

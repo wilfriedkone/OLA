@@ -20,7 +20,7 @@ export const DEMO = {
     lavage: '00000000-0000-4000-8000-000000000104',
   },
   staff: {
-    manager: { id: '00000000-0000-4000-8000-000000000200', code: '100', pin: '1470', phone: '+2250700000100' },
+    manager: { id: '00000000-0000-4000-8000-000000000200', code: '100', pin: '1470', phone: '+2250700000100', password: 'Gerant-Latrie-2026' },
     yao: { id: '00000000-0000-4000-8000-000000000201', code: '104', pin: '2580', phone: '+2250700000104' },
     mariam: { id: '00000000-0000-4000-8000-000000000202', code: '105', pin: '3691', phone: '+2250500000105' },
   },
@@ -83,6 +83,7 @@ export async function seed(prisma: PrismaClient): Promise<void> {
         phone: s.phone,
         staffCode: s.code,
         pinHash: await hashPin(s.pin),
+        passwordHash: 'password' in s ? await hashPin(s.password) : null,
       },
     });
   }
