@@ -47,7 +47,8 @@ Site pilote : **Ola Latrie, Abidjan**. Architecture multi-stations et multi-ense
   - [x] App client Flutter v0.1 : connexion par SMS, inscription, ma carte (QR, points, niveau), historique, avis, cadeaux, offres ([captures](docs/captures/app-client-v0.1.png))
   - [x] Serveur : cadeaux, offres et événements ciblés par niveau, avis avec alerte au gérant, SMS au client si un passage hors ligne est refusé
   - [x] Remise des cadeaux à la pompe : PIN du client, stock, limite par client, niveau, journal d'audit ([captures](docs/captures/cadeau-pompe-v0.1.png))
-  - [ ] Back-office du gérant
+  - [x] Back-office du gérant v0.1 : tableau de bord, passages et annulation, clients, avis, alertes, offres, cadeaux, prix, règles de fidélité, personnel et téléphones, exports ([captures](docs/captures/back-office-v0.1.png))
+  - [ ] Fin de service et relevé des compteurs
 - [ ] **Étape 4** : test réel à Ola Latrie
 
 ## Démarrer (serveur)

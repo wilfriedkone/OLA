@@ -17,7 +17,7 @@ const PORT = Number(process.argv[2] ?? 8080);
 const API_PORT = Number(process.argv[3] ?? 3000);
 const API_LOG = process.argv[4];
 const ROOT = path.resolve(__dirname, '../..');
-const APPS = { '/pompiste/': path.join(ROOT, 'app_pompiste/build/web'), '/client/': path.join(ROOT, 'app_client/build/web') };
+const APPS = { '/pompiste/': path.join(ROOT, 'app_pompiste/build/web'), '/client/': path.join(ROOT, 'app_client/build/web'), '/admin/': path.join(ROOT, 'admin/out') };
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm',
   '.png': 'image/png', '.otf': 'font/otf', '.ttf': 'font/ttf', '.css': 'text/css', '.ico': 'image/x-icon', '.symbols': 'text/plain' };
 
@@ -35,6 +35,8 @@ function home(res) {
 <div class="card"><b>Pompistes</b><br>Yao : code <code>104</code>, PIN <code>2580</code><br>Mariam : code <code>105</code>, PIN <code>3691</code></div>
 <a class="app client" href="/client/">App client →</a>
 <div class="card"><b>Clientes et clients de test</b> (code secret <code>4827</code>)<br>Awa : <code>07 08 45 12 12</code><br>Kouadio : <code>05 66 77 88 99</code><br>Ou inscrivez un nouveau numéro.</div>
+<a class="app" style="background:#13201A" href="/admin/">Back-office du gérant →</a>
+<div class="card"><b>Gérant</b> : <code>07 00 00 01 00</code>, mot de passe <code>Gerant-Latrie-2026</code></div>
 <a class="app" style="background:#2B6CB0" href="/sms">Codes SMS reçus →</a>
 <p class="muted">Les SMS ne partent pas encore pour de vrai : les codes de connexion s'affichent sur la page « Codes SMS ».</p>`));
 }
@@ -70,6 +72,8 @@ function proxy(req, res) {
 function serveApp(prefix, dir, req, res) {
   let rel = decodeURIComponent(req.url.split('?')[0].slice(prefix.length)) || 'index.html';
   let file = path.join(dir, rel);
+  // Site statique Next.js : /passages/ → passages/index.html
+  if (file.startsWith(dir) && fs.existsSync(file) && fs.statSync(file).isDirectory() && fs.existsSync(path.join(file, 'index.html'))) file = path.join(file, 'index.html');
   if (!file.startsWith(dir) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(dir, 'index.html');
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-cache' });
   fs.createReadStream(file).pipe(res);
