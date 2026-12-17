@@ -8,16 +8,22 @@
  *   /v1, /health transmis au serveur OLA STATION
  *
  * Usage : node tools/demo/server.js <port> <port-du-serveur-api> <fichier-journal-api>
+ * En conteneur (deploy/demo) : variables API_HOST, API_PORT, SMS_LOG_FILE et WEB_DIR
+ * (dossier contenant pompiste/, client/ et admin/).
  */
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = Number(process.argv[2] ?? 8080);
-const API_PORT = Number(process.argv[3] ?? 3000);
-const API_LOG = process.argv[4];
+const PORT = Number(process.argv[2] ?? process.env.PORT ?? 8080);
+const API_HOST = process.env.API_HOST ?? '127.0.0.1';
+const API_PORT = Number(process.argv[3] ?? process.env.API_PORT ?? 3000);
+const API_LOG = process.argv[4] ?? process.env.SMS_LOG_FILE;
 const ROOT = path.resolve(__dirname, '../..');
-const APPS = { '/pompiste/': path.join(ROOT, 'app_pompiste/build/web'), '/client/': path.join(ROOT, 'app_client/build/web'), '/admin/': path.join(ROOT, 'admin/out') };
+const WEB = process.env.WEB_DIR;
+const APPS = WEB
+  ? { '/pompiste/': path.join(WEB, 'pompiste'), '/client/': path.join(WEB, 'client'), '/admin/': path.join(WEB, 'admin') }
+  : { '/pompiste/': path.join(ROOT, 'app_pompiste/build/web'), '/client/': path.join(ROOT, 'app_client/build/web'), '/admin/': path.join(ROOT, 'admin/out') };
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm',
   '.png': 'image/png', '.otf': 'font/otf', '.ttf': 'font/ttf', '.css': 'text/css', '.ico': 'image/x-icon', '.symbols': 'text/plain' };
 
@@ -58,7 +64,7 @@ function sms(res) {
 }
 
 function proxy(req, res) {
-  const up = http.request({ host: '127.0.0.1', port: API_PORT, path: req.url, method: req.method, headers: req.headers }, (r) => {
+  const up = http.request({ host: API_HOST, port: API_PORT, path: req.url, method: req.method, headers: req.headers }, (r) => {
     res.writeHead(r.statusCode ?? 502, r.headers);
     r.pipe(res);
   });

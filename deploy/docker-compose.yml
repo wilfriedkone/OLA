@@ -1,0 +1,117 @@
+# OLA STATION en production sur un seul serveur (VPS).
+# Toutes les valeurs viennent de deploy/.env (voir .env.example et GUIDE.md).
+#   docker compose up -d --build
+name: ola
+
+x-logs: &logs
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ola
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?à remplir dans .env}
+      POSTGRES_DB: ola_station
+      TZ: Africa/Abidjan
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ola -d ola_station"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    <<: *logs
+
+  # Le vrai serveur : stations, clients et points réels.
+  api:
+    build: ../api
+    image: ola-api
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql://ola:${POSTGRES_PASSWORD}@db:5432/ola_station
+      JWT_SECRET: ${JWT_SECRET:?à remplir dans .env}
+      OTP_PEPPER: ${OTP_PEPPER:?à remplir dans .env}
+      CORS_ORIGINS: https://admin.${DOMAIN}
+      TZ: Africa/Abidjan
+    volumes:
+      - uploads:/data/uploads
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    <<: *logs
+
+  # HTTPS automatique + back-office statique.
+  caddy:
+    build:
+      context: ..
+      dockerfile: deploy/caddy/Dockerfile
+      args:
+        API_URL: https://api.${DOMAIN}
+    image: ola-caddy
+    restart: unless-stopped
+    depends_on: [api]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?à remplir dans .env}
+      ACME_EMAIL: ${ACME_EMAIL:?à remplir dans .env}
+      DEMO_USER: ${DEMO_USER:-demo}
+      DEMO_PASSWORD_HASH: ${DEMO_PASSWORD_HASH:?à remplir dans .env}
+      CADDY_GLOBAL_EXTRA: ${CADDY_GLOBAL_EXTRA:-}
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    <<: *logs
+
+  # ---- Démonstration : base séparée (ola_demo), données d'exemple, aucun vrai client ----
+  api-demo:
+    image: ola-api
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+      api: { condition: service_started }
+    environment:
+      DATABASE_URL: postgresql://ola:${POSTGRES_PASSWORD}@db:5432/ola_demo
+      JWT_SECRET: ${DEMO_JWT_SECRET:?à remplir dans .env}
+      OTP_PEPPER: ${DEMO_OTP_PEPPER:?à remplir dans .env}
+      DEMO_SEED: "1"
+      SMS_LOG_FILE: /data/sms/sms.log
+      TZ: Africa/Abidjan
+    volumes:
+      - demo_uploads:/data/uploads
+      - demo_sms:/data/sms
+    <<: *logs
+
+  demo:
+    build:
+      context: ..
+      dockerfile: deploy/demo/Dockerfile
+    image: ola-demo
+    restart: unless-stopped
+    depends_on: [api-demo]
+    environment:
+      API_HOST: api-demo
+      API_PORT: "3000"
+      SMS_LOG_FILE: /data/sms/sms.log
+    volumes:
+      - demo_sms:/data/sms:ro
+    <<: *logs
+
+volumes:
+  db:
+  uploads:
+  caddy_data:
+  caddy_config:
+  demo_uploads:
+  demo_sms:

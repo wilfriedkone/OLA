@@ -1,0 +1,47 @@
+# Les adresses viennent du fichier deploy/.env (DOMAIN, ACME_EMAIL…).
+{
+	email {$ACME_EMAIL}
+	# Essai local uniquement : CADDY_GLOBAL_EXTRA=local_certs (certificats auto-signés). En production : vide.
+	{$CADDY_GLOBAL_EXTRA}
+}
+
+(securite) {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	log {
+		output stdout
+		format console
+	}
+}
+
+# Serveur OLA STATION (apps pompiste et client, back-office)
+api.{$DOMAIN} {
+	import securite
+	request_body {
+		max_size 6MB
+	}
+	reverse_proxy api:3000
+}
+
+# Back-office du gérant (site statique)
+admin.{$DOMAIN} {
+	import securite
+	header X-Frame-Options "DENY"
+	root * /srv/admin
+	try_files {path} {path}/index.html /index.html
+	file_server
+}
+
+# Démonstration (facultative, protégée par mot de passe)
+demo.{$DOMAIN} {
+	import securite
+	basic_auth {
+		{$DEMO_USER} {$DEMO_PASSWORD_HASH}
+	}
+	reverse_proxy demo:8080
+}

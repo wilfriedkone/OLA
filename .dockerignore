@@ -1,0 +1,10 @@
+**/node_modules
+**/.dart_tool
+**/build
+**/.next
+**/out
+**/dist
+**/.env
+api/uploads
+docs
+.git

@@ -20,6 +20,7 @@ Site pilote : **Ola Latrie, Abidjan**. Architecture multi-stations et multi-ense
 | `app_pompiste/` | App des pompistes, fonctionne hors ligne | Flutter |
 | `app_client/` | App des clients | Flutter |
 | `docs/` | Règles métier, modèle de données, contrat d'API | |
+| `deploy/` | Mise en ligne sur un VPS : HTTPS, sauvegardes, [guide pas à pas](deploy/GUIDE.md) | Docker Compose + Caddy |
 
 ## Documents de référence
 
@@ -49,6 +50,9 @@ Site pilote : **Ola Latrie, Abidjan**. Architecture multi-stations et multi-ense
   - [x] Remise des cadeaux à la pompe : PIN du client, stock, limite par client, niveau, journal d'audit ([captures](docs/captures/cadeau-pompe-v0.1.png))
   - [x] Back-office du gérant v0.1 : tableau de bord, passages et annulation, clients, avis, alertes, offres, cadeaux, prix, règles de fidélité, personnel et téléphones, exports ([captures](docs/captures/back-office-v0.1.png))
   - [x] Fin de service et relevé des compteurs : index de début et de fin avec photo, rapprochement litres pompés / litres fidélité, alerte en cas d'écart, taux de capture ([captures](docs/captures/fin-de-service-v0.1.png))
+- [ ] **Hébergement** (VPS OVH)
+  - [x] Fichiers de mise en ligne testés : serveur, back-office et démonstration protégée en HTTPS automatique, sauvegarde quotidienne et restauration, création de la vraie station ([guide](deploy/GUIDE.md))
+  - [ ] Installation sur le VPS, puis fichier Android (.apk) avec l'adresse définitive
 - [ ] **Étape 4** : test réel à Ola Latrie
 
 ## Démarrer (serveur)
