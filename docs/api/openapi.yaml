@@ -623,14 +623,19 @@ paths:
   /v1/staff/shifts/current:
     get:
       tags: [Pompiste - Services]
-      summary: Mon service en cours
+      summary: Mon service en cours ({ shift } ; shift vaut null si aucun service n'est ouvert)
       responses:
         '200':
-          description: Service
+          description: Service en cours
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Shift' }
-        '404': { description: Aucun service ouvert }
+              schema:
+                type: object
+                properties:
+                  shift:
+                    oneOf:
+                      - { $ref: '#/components/schemas/Shift' }
+                      - { type: 'null' }
 
   /v1/staff/shifts/{shiftId}/close:
     post:
@@ -663,7 +668,7 @@ paths:
   /v1/staff/uploads:
     post:
       tags: [Pompiste - Services]
-      summary: Envoyer une photo (compteur, ticket)
+      summary: Envoyer une photo de compteur (JPEG, PNG ou WebP, 5 Mo maximum) ; l'url renvoyée se met dans photoUrl
       requestBody:
         required: true
         content:
@@ -805,6 +810,23 @@ paths:
       summary: Services et rapprochements (litres pompés vs litres fidélité)
       responses:
         '200': { description: Services }
+  /v1/admin/shifts/{id}/review:
+    post:
+      tags: [Admin]
+      summary: Valider un service fermé après relecture (note facultative)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '201': { description: Service validé }
+        '409': { description: Service encore ouvert ou déjà validé }
+  /v1/admin/uploads/{name}:
+    get:
+      tags: [Admin]
+      summary: Photo d'un compteur (réservée au gérant)
+      parameters:
+        - { name: name, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Image }
   /v1/admin/alerts:
     get:
       tags: [Admin]

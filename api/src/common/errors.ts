@@ -33,7 +33,9 @@ export type ErrorCode =
   | 'TRANSACTION_ID_CONFLICT'
   | 'INSUFFICIENT_POINTS'
   | 'REWARD_UNAVAILABLE'
-  | 'REVIEW_NOT_ALLOWED';
+  | 'REVIEW_NOT_ALLOWED'
+  | 'READINGS_INCOMPLETE'
+  | 'READING_LOWER_THAN_START';
 
 export class AppError extends HttpException {
   constructor(

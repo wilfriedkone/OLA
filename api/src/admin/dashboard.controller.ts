@@ -126,11 +126,29 @@ export class DashboardController {
         open: alertsOpen.reduce((s, a) => s + a._count, 0),
         critical: alertsOpen.find((a) => a.severity === 'CRITICAL')?._count ?? 0,
       },
-      // Taux de capture (litres fidélité / litres pompés) : disponible avec le relevé des compteurs en fin de service.
-      captureRate: null,
+      capture: await this.captureRate(auth.org, stationId, from, to),
       daily: series,
       attendants,
     };
+  }
+
+  /**
+   * Taux de capture : part des litres sortis des pompes qui ont été enregistrés pour des clients,
+   * sur les services fermés de la période. null tant qu'aucun service n'a été fermé.
+   */
+  private async captureRate(org: string, stationId: string | undefined, from: Date, to: Date) {
+    const where: Prisma.ReconciliationLineWhereInput = {
+      shift: { station: { organizationId: org }, status: { in: ['CLOSED', 'REVIEWED'] }, endedAt: { gte: from, lt: to }, ...(stationId ? { stationId } : {}) },
+    };
+    const [sum, shifts, gaps] = await Promise.all([
+      this.prisma.reconciliationLine.aggregate({ where, _sum: { pumpedLiters: true, loyaltyLiters: true } }),
+      this.prisma.shift.count({ where: where.shift as Prisma.ShiftWhereInput }),
+      this.prisma.reconciliationLine.count({ where: { ...where, overCaptured: true } }),
+    ]);
+    const pumped = Number(sum._sum.pumpedLiters ?? 0);
+    const loyalty = Number(sum._sum.loyaltyLiters ?? 0);
+    if (!shifts) return null;
+    return { rate: pumped > 0 ? Math.round((loyalty / pumped) * 1000) / 1000 : 0, pumpedLiters: pumped, loyaltyLiters: loyalty, shifts, gaps };
   }
 
   private async attendantRanking(org: string, stationId: string | undefined, from: Date, to: Date) {

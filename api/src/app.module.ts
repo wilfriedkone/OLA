@@ -20,13 +20,16 @@ import { OtpService } from './otp/otp.service';
 import { PrismaModule } from './prisma/prisma.module';
 import { RedemptionsService } from './rewards/redemptions.service';
 import { ConsoleSmsService, SmsService } from './sms/sms.service';
+import { AdminShiftsController, StaffShiftsController } from './shifts/shifts.controller';
+import { ShiftsService } from './shifts/shifts.service';
 import { StaffController } from './staff/staff.controller';
 import { TransactionsService } from './transactions/transactions.service';
 
 @Module({
   imports: [PrismaModule, JwtModule.register({ secret: config.jwtSecret })],
   controllers: [HealthController, CustomerAuthController, CustomerMeController, CustomerLoyaltyController, StaffController,
-    AdminAuthController, DashboardController, OperationsController, ConfigurationController, TeamController],
+    AdminAuthController, DashboardController, OperationsController, ConfigurationController, TeamController,
+    StaffShiftsController, AdminShiftsController],
   providers: [
     { provide: APP_FILTER, useClass: AllExceptionsFilter },
     { provide: SmsService, useClass: ConsoleSmsService },
@@ -40,6 +43,7 @@ import { TransactionsService } from './transactions/transactions.service';
     TransactionsService,
     NotificationsService,
     RedemptionsService,
+    ShiftsService,
   ],
 })
 export class AppModule {}
