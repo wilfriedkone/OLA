@@ -38,7 +38,49 @@ class FakeApi extends Api {
         vehicleLiterCaps: {'MOTO': 15, 'TAXI': 80, 'OTHER': 100},
         rewards: [],
         requireOtpOnAssistedSignup: true,
+        nozzles: [
+          NozzleInfo(id: 'n1s', pumpNumber: 1, label: 'P1 Super', productId: 'super'),
+          NozzleInfo(id: 'n1g', pumpNumber: 1, label: 'P1 Gasoil', productId: 'gasoil'),
+          NozzleInfo(id: 'n2g', pumpNumber: 2, label: 'P2 Gasoil', productId: 'gasoil'),
+        ],
       );
+
+  ShiftInfo? openShiftInfo;
+  List<ReadingInput>? closedWith;
+
+  @override
+  Future<ShiftInfo?> currentShift() async => openShiftInfo;
+
+  @override
+  Future<ShiftInfo> openShift(List<ReadingInput> readings) async {
+    _net();
+    openShiftInfo = ShiftInfo(
+      id: 'shift-1',
+      status: 'OPEN',
+      startedAt: DateTime(2026, 12, 17, 6),
+      transactionCount: 0,
+      nozzles: [for (final r in readings) ShiftNozzle(nozzleId: r.nozzleId, label: r.nozzleId == 'n1s' ? 'P1 Super' : 'P1 Gasoil', pumpNumber: 1, product: 'X', start: r.valueLiters)],
+      reconciliation: [],
+    );
+    return openShiftInfo!;
+  }
+
+  @override
+  Future<ShiftInfo> closeShift(String shiftId, List<ReadingInput> readings) async {
+    _net();
+    closedWith = readings;
+    return ShiftInfo(
+      id: shiftId,
+      status: 'CLOSED',
+      startedAt: DateTime(2026, 12, 17, 6),
+      transactionCount: 3,
+      nozzles: openShiftInfo!.nozzles,
+      reconciliation: [
+        ReconciliationInfo(productName: 'Super', pumpedLiters: 50, loyaltyLiters: 5.71, captureRate: 0.1142, overCaptured: false),
+        ReconciliationInfo(productName: 'Gasoil', pumpedLiters: 20, loyaltyLiters: 41.97, captureRate: 2.0985, overCaptured: true),
+      ],
+    );
+  }
 
   @override
   Future<CustomerSummary> lookup({String? phone, String? qr}) async {
@@ -226,5 +268,41 @@ void main() {
     await tester.tap(find.byKey(const Key('redeemDone')));
     await tester.pumpAndSettle();
     expect(find.text('Qui est le client\u00a0?'), findsOneWidget);
+  });
+
+  testWidgets('Service : ouverture avec les index, puis fermeture avec un écart signalé', (tester) async {
+    await start(tester);
+    expect(find.text('Service non ouvert : relevez les compteurs'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('shiftOpen')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('pump-1')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('index-P1 Super')), '1 000');
+    await tester.tap(find.byKey(const Key('openShift')));
+    await tester.pumpAndSettle();
+    expect(find.text('Index de P1 Gasoil manquant ou mal écrit (ex. 128 453,34).'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('index-P1 Gasoil')), '2 040,5');
+    await tester.tap(find.byKey(const Key('openShift')));
+    await tester.pumpAndSettle();
+    expect(find.text('Service ouvert depuis 06:00 · pompe(s) 1'), findsOneWidget);
+    expect(api.openShiftInfo!.nozzles.map((n) => n.start), [1000.0, 2040.5]);
+
+    await tester.tap(find.byKey(const Key('shiftClose')));
+    await tester.pumpAndSettle();
+    expect(find.text('Début : 2\u00a0040,50 L'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('index-P1 Super')), '1050');
+    await tester.enterText(find.byKey(const Key('index-P1 Gasoil')), '2060.5');
+    await tester.tap(find.byKey(const Key('closeShift')));
+    await tester.pumpAndSettle();
+    expect(api.closedWith!.map((r) => r.valueLiters), [1050.0, 2060.5]);
+    expect(find.text('Écart à vérifier'), findsOneWidget);
+    expect(find.text('ÉCART'), findsOneWidget);
+    expect(find.text('11 % clients'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('shiftDone')));
+    await tester.pumpAndSettle();
+    expect(find.text('Service non ouvert : relevez les compteurs'), findsOneWidget);
   });
 }

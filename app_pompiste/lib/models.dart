@@ -79,8 +79,10 @@ class Bootstrap {
     required this.vehicleLiterCaps,
     required this.rewards,
     required this.requireOtpOnAssistedSignup,
+    this.nozzles = const [],
   });
 
+  final List<NozzleInfo> nozzles;
   final String stationId;
   final String stationName;
   final List<Product> products;
@@ -97,6 +99,7 @@ class Bootstrap {
         vehicleLiterCaps: {for (final e in (j['vehicleLiterCaps'] as Map).entries) e.key as String: (e.value as num).toInt()},
         rewards: [for (final r in (j['rewards'] as List? ?? [])) RewardInfo.fromJson(r as Map<String, dynamic>)],
         requireOtpOnAssistedSignup: j['requireOtpOnAssistedSignup'] as bool? ?? true,
+        nozzles: [for (final n in (j['nozzles'] as List? ?? [])) NozzleInfo.fromJson((n as Map).cast<String, dynamic>())],
       );
 
   Map<String, dynamic> toJson() => {
@@ -106,6 +109,7 @@ class Bootstrap {
         'vehicleLiterCaps': vehicleLiterCaps,
         'rewards': [for (final r in rewards) r.toJson()],
         'requireOtpOnAssistedSignup': requireOtpOnAssistedSignup,
+        'nozzles': [for (final n in nozzles) n.toJson()],
       };
 }
 
@@ -232,4 +236,85 @@ class RecentTx {
       );
   Map<String, dynamic> toJson() =>
       {'customerName': customerName, 'productName': productName, 'amountXof': amountXof, 'at': at.toIso8601String(), 'pending': pending};
+}
+
+/// Pistolet de la station (une pompe a un pistolet par carburant).
+class NozzleInfo {
+  NozzleInfo({required this.id, required this.pumpNumber, required this.label, required this.productId});
+  final String id;
+  final int pumpNumber;
+  final String label;
+  final String productId;
+
+  factory NozzleInfo.fromJson(Map<String, dynamic> j) =>
+      NozzleInfo(id: j['id'] as String, pumpNumber: j['pumpNumber'] as int, label: j['label'] as String, productId: j['productId'] as String);
+  Map<String, dynamic> toJson() => {'id': id, 'pumpNumber': pumpNumber, 'label': label, 'productId': productId};
+}
+
+/// Index d'un pistolet au début et à la fin du service.
+class ShiftNozzle {
+  ShiftNozzle({required this.nozzleId, required this.label, required this.pumpNumber, required this.product, this.start, this.end});
+  final String nozzleId;
+  final String label;
+  final int pumpNumber;
+  final String product;
+  final double? start;
+  final double? end;
+
+  factory ShiftNozzle.fromJson(Map<String, dynamic> j) => ShiftNozzle(
+        nozzleId: j['nozzleId'] as String,
+        label: j['label'] as String,
+        pumpNumber: j['pumpNumber'] as int,
+        product: j['product'] as String,
+        start: (j['start'] as num?)?.toDouble(),
+        end: (j['end'] as num?)?.toDouble(),
+      );
+}
+
+/// Rapprochement d'un produit : litres sortis des pompes et litres enregistrés pour des clients.
+class ReconciliationInfo {
+  ReconciliationInfo({required this.productName, required this.pumpedLiters, required this.loyaltyLiters, required this.captureRate, required this.overCaptured});
+  final String productName;
+  final double pumpedLiters;
+  final double loyaltyLiters;
+  final double captureRate;
+  final bool overCaptured;
+
+  factory ReconciliationInfo.fromJson(Map<String, dynamic> j) => ReconciliationInfo(
+        productName: j['productName'] as String,
+        pumpedLiters: (j['pumpedLiters'] as num).toDouble(),
+        loyaltyLiters: (j['loyaltyLiters'] as num).toDouble(),
+        captureRate: (j['captureRate'] as num).toDouble(),
+        overCaptured: j['overCaptured'] as bool,
+      );
+}
+
+class ShiftInfo {
+  ShiftInfo({required this.id, required this.status, required this.startedAt, this.endedAt, required this.transactionCount, required this.nozzles, required this.reconciliation});
+  final String id;
+  final String status;
+  final DateTime startedAt;
+  final DateTime? endedAt;
+  final int transactionCount;
+  final List<ShiftNozzle> nozzles;
+  final List<ReconciliationInfo> reconciliation;
+
+  factory ShiftInfo.fromJson(Map<String, dynamic> j) => ShiftInfo(
+        id: j['id'] as String,
+        status: j['status'] as String,
+        startedAt: DateTime.parse(j['startedAt'] as String).toLocal(),
+        endedAt: j['endedAt'] == null ? null : DateTime.parse(j['endedAt'] as String).toLocal(),
+        transactionCount: j['transactionCount'] as int? ?? 0,
+        nozzles: [for (final n in j['nozzles'] as List) ShiftNozzle.fromJson((n as Map).cast<String, dynamic>())],
+        reconciliation: [for (final r in (j['reconciliation'] as List? ?? [])) ReconciliationInfo.fromJson((r as Map).cast<String, dynamic>())],
+      );
+}
+
+/// Index saisi par le pompiste (litres, 2 décimales), avec la photo éventuelle du compteur.
+class ReadingInput {
+  ReadingInput({required this.nozzleId, required this.valueLiters, this.photoUrl});
+  final String nozzleId;
+  final double valueLiters;
+  final String? photoUrl;
+  Map<String, dynamic> toJson() => {'nozzleId': nozzleId, 'valueLiters': valueLiters, 'photoUrl': ?photoUrl};
 }

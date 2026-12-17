@@ -9,6 +9,7 @@ import '../theme.dart';
 import '../widgets.dart';
 import 'entry_screen.dart';
 import 'scan_screen.dart';
+import 'shift_screen.dart';
 import 'signup_screen.dart';
 
 /// Écran 1 : qui est le client ? (QR code ou numéro de téléphone)
@@ -63,6 +64,7 @@ class _IdentifyScreenState extends State<IdentifyScreen> {
       body: Column(
         children: [
           const StationHeader(),
+          const _ShiftBanner(),
           if (state.rejected.isNotEmpty) _RejectedBanner(notices: state.rejected, onClose: state.clearRejected),
           Expanded(
             child: ListView(
@@ -199,6 +201,41 @@ class _RejectedBanner extends StatelessWidget {
         ),
         IconButton(onPressed: onClose, tooltip: 'Fermer', icon: const Icon(Icons.close_rounded, color: Ola.red)),
       ]),
+    );
+  }
+}
+
+/// Bandeau du service : l'ouvrir (index de début) ou le fermer (index de fin).
+class _ShiftBanner extends StatelessWidget {
+  const _ShiftBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    final state = context.watch<AppState>();
+    final shift = state.shift;
+    final open = shift != null;
+    final since = open ? '${shift.startedAt.hour.toString().padLeft(2, '0')}:${shift.startedAt.minute.toString().padLeft(2, '0')}' : '';
+    final pumps = open ? ({for (final n in shift.nozzles) n.pumpNumber}.toList()..sort()).join(', ') : '';
+    return Material(
+      color: open ? Ola.greenSoft : Ola.amberSoft,
+      child: InkWell(
+        key: Key(open ? 'shiftClose' : 'shiftOpen'),
+        onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => open ? const ShiftCloseScreen() : const ShiftOpenScreen())),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+          child: Row(children: [
+            Icon(open ? Icons.local_gas_station_rounded : Icons.play_circle_outline_rounded, color: open ? Ola.green : const Color(0xFF9A6A00)),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                open ? 'Service ouvert depuis $since · pompe(s) $pumps' : 'Service non ouvert : relevez les compteurs',
+                style: TextStyle(fontWeight: FontWeight.w700, color: open ? Ola.green : const Color(0xFF6B4A00)),
+              ),
+            ),
+            Text(open ? 'Fermer' : 'Ouvrir', style: TextStyle(fontWeight: FontWeight.w800, decoration: TextDecoration.underline, color: open ? Ola.green : const Color(0xFF6B4A00))),
+          ]),
+        ),
+      ),
     );
   }
 }

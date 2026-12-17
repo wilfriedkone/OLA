@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:http_parser/http_parser.dart';
 
 import 'config.dart';
 import 'models.dart';
@@ -103,6 +104,36 @@ class Api {
   /// Remise d'un cadeau, confirmée par le PIN du client.
   Future<RedemptionResult> redeem({required String customerId, required String rewardId, required String customerPin}) async =>
       RedemptionResult.fromJson(await _send('POST', '/v1/staff/redemptions', body: {'customerId': customerId, 'rewardId': rewardId, 'customerPin': customerPin}));
+
+  /// Service en cours du pompiste (null si aucun).
+  Future<ShiftInfo?> currentShift() async {
+    final j = await _send('GET', '/v1/staff/shifts/current');
+    final s = j['shift'];
+    return s == null ? null : ShiftInfo.fromJson((s as Map).cast<String, dynamic>());
+  }
+
+  Future<ShiftInfo> openShift(List<ReadingInput> readings) async =>
+      ShiftInfo.fromJson(await _send('POST', '/v1/staff/shifts', body: {'readings': [for (final r in readings) r.toJson()]}));
+
+  Future<ShiftInfo> closeShift(String shiftId, List<ReadingInput> readings) async =>
+      ShiftInfo.fromJson(await _send('POST', '/v1/staff/shifts/$shiftId/close', body: {'readings': [for (final r in readings) r.toJson()]}));
+
+  /// Photo d'un compteur ; renvoie l'adresse à mettre dans photoUrl.
+  Future<String> uploadPhoto(List<int> bytes, String filename, String mimeType) async {
+    final request = http.MultipartRequest('POST', Uri.parse('$baseUrl/v1/staff/uploads'));
+    if (token != null) request.headers['Authorization'] = 'Bearer $token';
+    final parts = mimeType.split('/');
+    request.files.add(http.MultipartFile.fromBytes('file', bytes, filename: filename, contentType: MediaType(parts[0], parts[1])));
+    http.Response res;
+    try {
+      res = await http.Response.fromStream(await _client.send(request).timeout(const Duration(seconds: 30)));
+    } catch (_) {
+      throw NetworkException();
+    }
+    final j = jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+    if (res.statusCode >= 400) throw ApiException(res.statusCode, j['code'] as String? ?? 'ERROR', j['message'] as String? ?? 'Photo refusée.');
+    return j['url'] as String;
+  }
 
   /// Envoi des passages hors ligne : un résultat par passage { id, status, result?, error? }.
   Future<List<Map<String, dynamic>>> sync(List<Map<String, dynamic>> items) async {

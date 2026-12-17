@@ -43,6 +43,9 @@ class AppState extends ChangeNotifier {
 
   String? deviceId;
   StaffSession? staff;
+
+  /// Service en cours (null : service non ouvert, ou inconnu hors ligne).
+  ShiftInfo? shift;
   Bootstrap? boot;
   bool online = true;
   bool syncing = false;
@@ -84,6 +87,7 @@ class AppState extends ChangeNotifier {
     staff = session;
     online = true;
     await refreshBootstrap();
+    await refreshShift();
     _timer?.cancel();
     _timer = Timer.periodic(AppConfig.syncEvery, (_) => syncPending());
     unawaited(syncPending());
@@ -94,7 +98,32 @@ class AppState extends ChangeNotifier {
     _timer?.cancel();
     api.token = null;
     staff = null;
+    shift = null;
     notifyListeners();
+  }
+
+  Future<void> refreshShift() async {
+    try {
+      shift = await api.currentShift();
+      notifyListeners();
+    } on NetworkException {
+      _setOnline(false);
+    }
+  }
+
+  Future<ShiftInfo> openShift(List<ReadingInput> readings) async {
+    shift = await api.openShift(readings);
+    notifyListeners();
+    return shift!;
+  }
+
+  /// Ferme le service après avoir envoyé les passages en attente (pour qu'ils comptent dans le rapprochement).
+  Future<ShiftInfo> closeShift(List<ReadingInput> readings) async {
+    await syncPending();
+    final closed = await api.closeShift(shift!.id, readings);
+    shift = null;
+    notifyListeners();
+    return closed;
   }
 
   Future<void> refreshBootstrap() async {

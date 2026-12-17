@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ola_pompiste/calc.dart';
 import 'package:ola_pompiste/format.dart';
 import 'package:ola_pompiste/models.dart';
+import 'package:ola_pompiste/screens/shift_screen.dart';
 
 final gasoil = Product(id: 'g', code: 'GASOIL', name: 'Gasoil', category: 'FUEL', unit: 'LITER', unitPriceXof: 715);
 final boutique = Product(id: 'b', code: 'BOUTIQUE', name: 'Boutique', category: 'SHOP', unit: 'AMOUNT');
@@ -59,5 +60,15 @@ void main() {
       expect(normalizeCiPhone('070845121'), isNull);
       expect(formatPhone('+2250708451212'), '07 08 45 12 12');
     });
+  });
+
+  test('lecture des index de compteur', () {
+    expect(parseIndex('128 453,34'), 128453.34);
+    expect(parseIndex('128453.3'), 128453.3);
+    expect(parseIndex('1\u00a0000'), 1000);
+    expect(parseIndex(''), isNull);
+    expect(parseIndex('12,345'), isNull); // 3 décimales
+    expect(parseIndex('abc'), isNull);
+    expect(formatIndex(2040.5), '2\u00a0040,50');
   });
 }
