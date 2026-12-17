@@ -1,0 +1,122 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:16mm 15mm 16mm}
+*{box-sizing:border-box}
+body{font-family:Inter,sans-serif;color:#13201A;font-size:10.5pt;line-height:1.45;margin:0}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0}
+.cover{background:#0B5D4B;color:#fff;border-radius:14px;padding:22px 24px;margin-bottom:18px}
+.cover .tag{display:inline-block;background:#F2A516;color:#13201A;font-weight:700;font-size:9pt;padding:3px 10px;border-radius:20px;margin-bottom:10px}
+.cover h1{font-size:25pt;line-height:1.1}
+.cover p{margin:8px 0 0;opacity:.9}
+h2{break-after:avoid;font-size:15pt;color:#0B5D4B;margin:20px 0 8px}
+h3{break-after:avoid;font-size:11.5pt;margin:12px 0 4px}
+table{break-inside:avoid;width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:10pt}
+th{background:#F4F5F0;text-align:left;font-weight:700;padding:7px 8px;border-bottom:2px solid #0B5D4B}
+td{padding:7px 8px;border-bottom:1px solid #E2E5DC;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.total td{font-weight:700;background:#FFF6E0;border-bottom:2px solid #F2A516}
+.muted{color:#4A5A52;font-size:9pt}
+.cards{display:flex;gap:10px;margin:8px 0}
+.card{flex:1;border-radius:12px;padding:12px 14px;background:#F4F5F0;break-inside:avoid}
+.card.reco{background:#0B5D4B;color:#fff}
+.card .t{font-weight:700;font-size:10pt}
+.card .big{font-family:'Bricolage Grotesque';font-size:13.5pt;white-space:nowrap;font-weight:800;margin:6px 0 2px}
+.card .s{font-size:8.8pt;opacity:.85}
+.card.reco .badge{background:#F2A516;color:#13201A;font-size:8pt;font-weight:700;padding:2px 8px;border-radius:10px;display:inline-block;margin-bottom:4px}
+.note{border-left:4px solid #F2A516;background:#FFF9EB;padding:9px 12px;border-radius:0 10px 10px 0;margin:10px 0;break-inside:avoid}
+ul{margin:4px 0;padding-left:18px}li{margin:2px 0}
+.free{color:#0B5D4B;font-weight:700}
+.pb{break-before:page}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:30px;margin:7px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:21px;height:21px;border-radius:50%;background:#0B5D4B;color:#fff;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center}
+</style></head><body>
+
+<div class="cover">
+  <div class="tag">Budget de fonctionnement · 1 an</div>
+  <h1>OLA STATION<br>Ce que coûte une année en ligne</h1>
+  <p>Station pilote Ola Latrie, Abidjan · Estimation établie en décembre 2026</p>
+</div>
+
+<h2>En résumé</h2>
+<div class="cards">
+  <div class="card"><div class="t">Minimum</div><div class="big">≈ 67 000 – 82 000 F</div><div class="s">Serveur + domaine + SMS.<br>Apps installées à la main (.apk).</div></div>
+  <div class="card reco"><span class="badge">Recommandé</span><div class="t">Android complet</div><div class="big">≈ 82 000 – 97 000 F</div><div class="s">+ app client sur le Google Play Store.<br>Années suivantes : ≈ 67 000 – 82 000 F.</div></div>
+  <div class="card"><div class="t">Android + iPhone</div><div class="big">≈ 141 000 – 156 000 F</div><div class="s">+ app client sur l'App Store d'Apple.<br>Années suivantes : ≈ 126 000 – 141 000 F.</div></div>
+</div>
+<p class="muted">Montants TTC en francs CFA pour la première année, hors développement. Euro converti au taux fixe 1 € = 655,957 F ; dollar estimé à 1 $ ≈ 600 F (variable, à vérifier le jour du paiement).</p>
+
+<h2>1. Le socle : obligatoire</h2>
+<table>
+<tr><th>Poste</th><th>À quoi ça sert</th><th class="n">Prix</th><th class="n">Par an</th></tr>
+<tr><td><b>Serveur VPS-1 OVH</b><br><span class="muted">2 cœurs, 4 Go, 40 Go, France</span></td><td>Fait tourner le serveur, la base de données, le back-office et la démonstration</td><td class="n">4,57 € / mois</td><td class="n">35 973 F</td></tr>
+<tr><td><b>Nom de domaine .com</b><br><span class="muted">ex. ola-station.com, chez OVH</span></td><td>Les adresses api., admin. et demo.</td><td class="n">16,19 € / an</td><td class="n">10 620 F</td></tr>
+<tr><td><b>Certificats HTTPS</b></td><td>Cadenas de sécurité, renouvelé automatiquement</td><td class="n free">Gratuit</td><td class="n">0 F</td></tr>
+<tr><td><b>Sauvegarde quotidienne</b></td><td>Base et photos des compteurs, 14 jours gardés sur le serveur</td><td class="n free">Gratuit</td><td class="n">0 F</td></tr>
+<tr class="total"><td colspan="3">Total socle</td><td class="n">46 593 F</td></tr>
+</table>
+<div class="note"><b>.com ou .ci ?</b> Le .com est simple et peu cher. Un .ci fait plus local mais coûte bien plus cher chez les revendeurs étrangers (environ 210 € par an chez EuroDNS) : s'il est voulu, demander un devis à un bureau d'enregistrement ivoirien agréé.</div>
+
+<h2>2. Les SMS : selon l'usage</h2>
+<p>Les SMS servent aux codes de connexion (inscription et connexion d'un client) et à prévenir un client si un passage enregistré sans réseau est refusé. Le prix dépend du fournisseur choisi (Orange, MTN, Moov ou un agrégateur local), qui reste à choisir.</p>
+<table>
+<tr><th>Hypothèse première année</th><th class="n">Prix par SMS</th><th class="n">Par an</th></tr>
+<tr><td>Environ 1 000 SMS (≈ 400 à 500 clients inscrits)</td><td class="n">20 à 35 F</td><td class="n">20 000 – 35 000 F</td></tr>
+</table>
+<p class="muted">Fourchette indicative tirée des offres publiques ; demander un devis écrit avec le volume mensuel. Les inscriptions faites par le pompiste coûtent aussi un SMS.</p>
+
+<h2>3. Comment les apps arrivent sur les téléphones</h2>
+
+<h3>Android · fichier .apk installé à la main — gratuit</h3>
+<ul>
+<li><b>Idéal pour les téléphones de la station</b> (app pompiste) : on installe une fois, le gérant garde la main.</li>
+<li>Pour les clients, c'est déconseillé : Android affiche des alertes « source inconnue » et les mises à jour ne se font pas toutes seules.</li>
+</ul>
+
+<h3>Android · Google Play Store — 25 $ une seule fois (≈ 15 000 F)</h3>
+<ul>
+<li><b>Recommandé pour l'app client</b> : le client la trouve en cherchant « OLA STATION », l'installe en confiance et reçoit les mises à jour automatiquement.</li>
+<li>Le compte développeur se paie une fois, sans abonnement.</li>
+<li>Compte <b>personnel</b> : Google impose d'abord un test fermé avec 12 testeurs pendant 14 jours. Compte <b>entreprise</b> : demande un numéro D-U-N-S (gratuit, quelques jours d'attente), sans cette période de test.</li>
+</ul>
+
+<h3>iPhone · App Store d'Apple — 99 $ par an (≈ 59 400 F)</h3>
+<ul>
+<li>Seul moyen d'installer l'app sur un iPhone ; l'abonnement est <b>à renouveler chaque année</b>, sinon l'app disparaît du store.</li>
+<li>Il faut aussi un Mac pour fabriquer l'app, ou un service de construction en ligne (offre gratuite suffisante au début).</li>
+<li>Une petite adaptation de l'app est à prévoir (autorisations caméra, icônes, validation par Apple qui prend quelques jours).</li>
+<li>Conseil : <b>attendre de voir</b> combien de clients le demandent. Les clients sans app restent servis par leur numéro de téléphone à la pompe.</li>
+</ul>
+
+<h2>4. Le détail des trois choix sur un an</h2>
+<table>
+<tr><th>Poste</th><th class="n">Minimum</th><th class="n">Android complet</th><th class="n">Android + iPhone</th></tr>
+<tr><td>Serveur + domaine</td><td class="n">46 593 F</td><td class="n">46 593 F</td><td class="n">46 593 F</td></tr>
+<tr><td>SMS (≈ 1 000)</td><td class="n">20 – 35 000 F</td><td class="n">20 – 35 000 F</td><td class="n">20 – 35 000 F</td></tr>
+<tr><td>Google Play (une fois)</td><td class="n">—</td><td class="n">≈ 15 000 F</td><td class="n">≈ 15 000 F</td></tr>
+<tr><td>Apple (chaque année)</td><td class="n">—</td><td class="n">—</td><td class="n">≈ 59 400 F</td></tr>
+<tr class="total"><td>Première année</td><td class="n">≈ 67 – 82 000 F</td><td class="n">≈ 82 – 97 000 F</td><td class="n">≈ 141 – 156 000 F</td></tr>
+<tr><td><b>Années suivantes</b></td><td class="n">≈ 67 – 82 000 F</td><td class="n">≈ 67 – 82 000 F</td><td class="n">≈ 126 – 141 000 F</td></tr>
+<tr><td class="muted">Soit par mois (1<sup>re</sup> année)</td><td class="n muted">≈ 5 600 – 6 800 F</td><td class="n muted">≈ 6 800 – 8 100 F</td><td class="n muted">≈ 11 800 – 13 000 F</td></tr>
+</table>
+
+<h2>5. Non compté ici</h2>
+<ul>
+<li>Le téléphone Android de la station, s'il faut en acheter un.</li>
+<li>L'option « Sauvegarde automatisée » d'OVH (copie hors du serveur), facultative : prix affiché dans l'espace client OVH.</li>
+<li>Les notifications sur téléphone (Firebase) : gratuites à ce volume.</li>
+<li>Plus tard, plusieurs stations : le même serveur suffit au début ; passer au VPS-2 (8,65 € / mois) si l'activité grossit.</li>
+</ul>
+
+<h2>Dans quel ordre acheter</h2>
+<ol class="steps">
+<li><b>Le nom de domaine</b> (OVH, .com) : il faut quelques heures pour qu'il soit actif.</li>
+<li><b>Le serveur VPS-1</b> (OVH, Ubuntu 24.04), puis suivre le guide d'installation.</li>
+<li><b>L'app pompiste en .apk</b> avec l'adresse définitive, installée sur le téléphone de la station.</li>
+<li><b>Le compte Google Play</b> pour l'app client, de préférence au nom de l'entreprise.</li>
+<li><b>Le fournisseur SMS</b>, après comparaison de devis.</li>
+<li><b>Apple</b>, seulement si des clients iPhone le demandent.</li>
+</ol>
+<p class="muted" style="margin-top:14px">Prix relevés en décembre 2026 sur les sites des fournisseurs (OVHcloud, Google, Apple, comparateurs SMS). Ils peuvent changer ; vérifier avant chaque achat.</p>
+</body></html>
