@@ -10,6 +10,7 @@ import { Me, MeContext } from '@/lib/hooks';
 const NAV = [
   { href: '/', label: 'Tableau de bord' },
   { href: '/passages/', label: 'Passages' },
+  { href: '/services/', label: 'Services et compteurs' },
   { href: '/clients/', label: 'Clients' },
   { href: '/avis/', label: 'Avis', badge: 'reviews' as const },
   { href: '/alertes/', label: 'Alertes', badge: 'alerts' as const },

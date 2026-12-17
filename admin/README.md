@@ -31,6 +31,7 @@ NEXT_PUBLIC_API_URL=https://api.exemple.ci npm run build   # résultat dans out/
 |---|---|
 | `/` | Indicateurs, litres par jour, produits, classement des pompistes, avis |
 | `/passages/` | Liste filtrée, annulation avec motif (points retirés), export |
+| `/services/` | Services des pompistes : index relevés, photos, litres pompés / litres fidélité, écarts, validation |
 | `/clients/`, `/clients/fiche/?id=` | Recherche, fiche (points, niveau, passages, mouvements, avis), blocage |
 | `/avis/` | Avis à traiter, note interne, résolu / écarté |
 | `/alertes/` | Alertes anti-fraude, vues / fermées |
@@ -42,5 +43,4 @@ NEXT_PUBLIC_API_URL=https://api.exemple.ci npm run build   # résultat dans out/
 
 ## À venir
 
-- Rapport de fin de service (litres pompés comparés aux litres fidélité) et taux de capture.
 - Session dans un cookie sécurisé (aujourd'hui : jeton gardé dans l'onglet du navigateur, effacé à la fermeture).

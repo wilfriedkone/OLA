@@ -19,6 +19,7 @@ interface Dashboard {
   reviews: { count: number; average: number | null; toProcess: number };
   alerts: { open: number; critical: number };
   daily: DayPoint[];
+  capture: { rate: number; pumpedLiters: number; loyaltyLiters: number; shifts: number; gaps: number } | null;
   attendants: { id: string; name: string; active: boolean; passages: number; amountXof: number; signups: number; averageRating: number | null; reviews: number }[];
 }
 
@@ -96,9 +97,20 @@ export default function DashboardPage() {
                   ))}
                 </ul>
               )}
-              <div className="mt-4 rounded-xl bg-ola-ground px-3 py-2 text-xs text-ola-muted">
-                Taux de capture (part des litres vendus à des clients identifiés) : disponible avec le relevé des compteurs en fin de service.
-              </div>
+              {d.capture ? (
+                <Link href="/services/" className={`mt-4 block rounded-xl px-4 py-3 hover:underline ${d.capture.gaps > 0 ? 'bg-ola-red-soft' : 'bg-ola-green-soft'}`}>
+                  <span className="text-sm text-ola-muted">Taux de capture</span>
+                  <span className="tabular block text-[26px] font-extrabold text-ola-ink">{Math.round(d.capture.rate * 100)} %</span>
+                  <span className="text-xs text-ola-muted">
+                    {fmtLiters(d.capture.loyaltyLiters)} pour des clients sur {fmtLiters(d.capture.pumpedLiters)} sortis des pompes ({plural(d.capture.shifts, 'service')})
+                  </span>
+                  {d.capture.gaps > 0 && <span className="mt-1 block text-sm font-bold text-ola-red">{d.capture.gaps} écart(s) avec les compteurs →</span>}
+                </Link>
+              ) : (
+                <div className="mt-4 rounded-xl bg-ola-ground px-3 py-2 text-xs text-ola-muted">
+                  Taux de capture (part des litres vendus à des clients identifiés) : il s’affichera dès que les pompistes fermeront leur service avec le relevé des compteurs.
+                </div>
+              )}
             </Card>
           </div>
 

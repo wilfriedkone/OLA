@@ -15,6 +15,8 @@ gardés dans le téléphone (stockage chiffré) et envoyés automatiquement au r
 | Saisie de la somme (litres et points calculés) | `lib/screens/entry_screen.dart` |
 | PIN du client (écran ambre : « c'est au client ») | `lib/screens/pin_screen.dart` |
 | Passage enregistré / gardé hors ligne | `lib/screens/success_screen.dart` |
+| Ouvrir / fermer son service (index des compteurs, photo, bilan) | `lib/screens/shift_screen.dart` |
+| Remettre un cadeau | `lib/screens/redeem_screen.dart` |
 
 Les calculs de `lib/calc.dart` sont identiques à ceux du serveur (`api/src/domain`) : le récapitulatif
 s'affiche immédiatement, même sans réseau. Le serveur reste celui qui décide.

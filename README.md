@@ -48,7 +48,7 @@ Site pilote : **Ola Latrie, Abidjan**. Architecture multi-stations et multi-ense
   - [x] Serveur : cadeaux, offres et événements ciblés par niveau, avis avec alerte au gérant, SMS au client si un passage hors ligne est refusé
   - [x] Remise des cadeaux à la pompe : PIN du client, stock, limite par client, niveau, journal d'audit ([captures](docs/captures/cadeau-pompe-v0.1.png))
   - [x] Back-office du gérant v0.1 : tableau de bord, passages et annulation, clients, avis, alertes, offres, cadeaux, prix, règles de fidélité, personnel et téléphones, exports ([captures](docs/captures/back-office-v0.1.png))
-  - [ ] Fin de service et relevé des compteurs
+  - [x] Fin de service et relevé des compteurs : index de début et de fin avec photo, rapprochement litres pompés / litres fidélité, alerte en cas d'écart, taux de capture ([captures](docs/captures/fin-de-service-v0.1.png))
 - [ ] **Étape 4** : test réel à Ola Latrie
 
 ## Démarrer (serveur)
