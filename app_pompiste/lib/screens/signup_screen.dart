@@ -135,7 +135,7 @@ class _SignupScreenState extends State<SignupScreen> {
         children: [
           if (clientTurn)
             Container(
-              color: Ola.amber,
+              color: Ola.accent,
               width: double.infinity,
               padding: EdgeInsets.fromLTRB(20, MediaQuery.paddingOf(context).top + 16, 20, 16),
               child: Row(children: [

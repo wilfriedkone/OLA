@@ -69,7 +69,7 @@ export default function DashboardPage() {
                 </Link>
               )}
               {d.reviews.toProcess > 0 && (
-                <Link href="/avis/" className="flex items-center gap-2 rounded-2xl bg-ola-amber-soft px-4 py-3 text-sm font-bold text-[#6B4A00] hover:underline">
+                <Link href="/avis/" className="flex items-center gap-2 rounded-2xl bg-ola-accent-soft px-4 py-3 text-sm font-bold text-ola-accent-text hover:underline">
                   {d.reviews.toProcess === 1 ? '1 nouvel avis à lire' : `${d.reviews.toProcess} nouveaux avis à lire`} →
                 </Link>
               )}
@@ -98,7 +98,7 @@ export default function DashboardPage() {
                 </ul>
               )}
               {d.capture ? (
-                <Link href="/services/" className={`mt-4 block rounded-xl px-4 py-3 hover:underline ${d.capture.gaps > 0 ? 'bg-ola-red-soft' : 'bg-ola-green-soft'}`}>
+                <Link href="/services/" className={`mt-4 block rounded-xl px-4 py-3 hover:underline ${d.capture.gaps > 0 ? 'bg-ola-red-soft' : 'bg-ola-brand-soft'}`}>
                   <span className="text-sm text-ola-muted">Taux de capture</span>
                   <span className="tabular block text-[26px] font-extrabold text-ola-ink">{Math.round(d.capture.rate * 100)} %</span>
                   <span className="text-xs text-ola-muted">
@@ -148,7 +148,7 @@ export default function DashboardPage() {
             <Card title="Avis clients">
               <p className="tabular text-[28px] font-extrabold">{d.reviews.average !== null ? `${d.reviews.average.toLocaleString('fr-FR')} ★` : '—'}</p>
               <p className="text-sm text-ola-muted">{fmtInt(d.reviews.count)} avis sur la période</p>
-              <Link href="/avis/" className="mt-3 inline-block text-sm font-bold text-ola-green hover:underline">
+              <Link href="/avis/" className="mt-3 inline-block text-sm font-bold text-ola-brand hover:underline">
                 Voir les avis →
               </Link>
             </Card>

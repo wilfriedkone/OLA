@@ -1,6 +1,6 @@
-# OLA STATION
+# OLA CLUB
 
-Application de fidélisation pour stations-service, pensée pour le terrain ouest-africain : paiement au pompiste, pas de reçu, clients avec ou sans smartphone, réseau instable.
+OLA CLUB (projet « OLA STATION ») : application de fidélisation pour stations-service, pensée pour le terrain ouest-africain : paiement au pompiste, pas de reçu, clients avec ou sans smartphone, réseau instable.
 
 Site pilote : **Ola Latrie, Abidjan**. Architecture multi-stations et multi-enseignes dès le départ.
 
@@ -28,7 +28,7 @@ Site pilote : **Ola Latrie, Abidjan**. Architecture multi-stations et multi-ense
 - [Modèle de données](docs/02-modele-donnees.md) : les tables et les garanties.
 - [Contrat d'API](docs/api/openapi.yaml) : les échanges entre les apps et le serveur (OpenAPI 3.1).
 - [Schéma Prisma](api/prisma/schema.prisma) : source de vérité de la base.
-- [Charte graphique](docs/03-charte-graphique.md) : couleurs, typographie, tailles, écrans v0.1.
+- [Charte graphique](docs/03-charte-graphique.md) : nom OLA CLUB, couleurs du logo OLA, typographie ([captures](docs/captures/ola-club-v0.2.png)).
 - [Valeurs à confirmer](docs/04-valeurs-a-confirmer.md) : prix, points, plafonds et seuils en attente du client.
 
 ## Avancement

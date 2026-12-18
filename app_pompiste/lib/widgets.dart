@@ -8,7 +8,7 @@ import 'theme.dart';
 
 /// Bouton d'action principal : 64 px, plein, en bas d'écran.
 class BigButton extends StatelessWidget {
-  const BigButton({super.key, required this.label, required this.onPressed, this.color = Ola.green, this.textColor = Colors.white, this.height = 64, this.busy = false});
+  const BigButton({super.key, required this.label, required this.onPressed, this.color = Ola.brand, this.textColor = Colors.white, this.height = 64, this.busy = false});
   final String label;
   final VoidCallback? onPressed;
   final Color color;
@@ -47,7 +47,7 @@ class StationHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
     return Container(
-      color: Ola.green,
+      color: Ola.brand,
       padding: EdgeInsets.fromLTRB(onBack != null ? 8 : 20, MediaQuery.paddingOf(context).top + 12, 12, 12),
       child: Row(
         children: [
@@ -65,7 +65,7 @@ class StationHeader extends StatelessWidget {
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(state.staff?.stationName ?? 'OLA STATION', style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 12)),
+                      Text(state.staff?.stationName ?? 'OLA CLUB', style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 12)),
                       Text(state.staff?.firstName ?? '', style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700)),
                     ],
                   ),
@@ -94,13 +94,13 @@ class NetworkBadge extends StatelessWidget {
         onTap: () => state.syncPending(),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-          decoration: BoxDecoration(color: offline ? Ola.blueSoft : Ola.greenSoft, borderRadius: BorderRadius.circular(999)),
+          decoration: BoxDecoration(color: offline ? Ola.infoSoft : Ola.successSoft, borderRadius: BorderRadius.circular(999)),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(state.online ? Icons.wifi_rounded : Icons.wifi_off_rounded, size: 14, color: offline ? Ola.blue : Ola.green),
+              Icon(state.online ? Icons.wifi_rounded : Icons.wifi_off_rounded, size: 14, color: offline ? Ola.info : Ola.success),
               const SizedBox(width: 6),
-              Text(label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: offline ? Ola.blue : Ola.green)),
+              Text(label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: offline ? Ola.info : Ola.success)),
             ],
           ),
         ),
@@ -123,7 +123,7 @@ class CustomerCard extends StatelessWidget {
     final colors = Ola.tierColors[tier];
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(color: Ola.amberSoft, borderRadius: BorderRadius.circular(14)),
+      decoration: BoxDecoration(color: Ola.accentSoft, borderRadius: BorderRadius.circular(14)),
       child: Row(
         children: [
           Expanded(
@@ -157,7 +157,7 @@ class CustomerCard extends StatelessWidget {
             if (onGift != null) ...[
               const SizedBox(height: 4),
               Material(
-                color: Ola.amber,
+                color: Ola.accent,
                 borderRadius: BorderRadius.circular(999),
                 child: InkWell(
                   key: const Key('giveReward'),
@@ -251,10 +251,10 @@ class ChoiceTile extends StatelessWidget {
       selected: selected,
       button: true,
       child: Material(
-        color: selected ? Ola.greenSoft : Ola.surface,
+        color: selected ? Ola.brandSoft : Ola.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
-          side: BorderSide(color: selected ? Ola.green : Ola.line, width: 2),
+          side: BorderSide(color: selected ? Ola.brand : Ola.line, width: 2),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
@@ -263,7 +263,7 @@ class ChoiceTile extends StatelessWidget {
             height: height,
             child: Center(
               child: Text(label,
-                  style: TextStyle(fontSize: 16, fontWeight: selected ? FontWeight.w800 : FontWeight.w600, color: selected ? Ola.green : Ola.ink)),
+                  style: TextStyle(fontSize: 16, fontWeight: selected ? FontWeight.w800 : FontWeight.w600, color: selected ? Ola.brand : Ola.ink)),
             ),
           ),
         ),

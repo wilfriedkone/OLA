@@ -70,7 +70,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   Widget build(BuildContext context) {
     final codeStep = _e164 != null;
     return Scaffold(
-      backgroundColor: Ola.green,
+      backgroundColor: Ola.brand,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -85,10 +85,10 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                       width: 48,
                       height: 48,
                       decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(14)),
-                      child: const Icon(Icons.water_drop_rounded, color: Ola.amber, size: 28),
+                      child: const Icon(Icons.water_drop_rounded, color: Ola.accent, size: 28),
                     ),
                     const SizedBox(width: 12),
-                    Flexible(child: Text('OLA STATION', overflow: TextOverflow.ellipsis, style: display(28, color: Colors.white))),
+                    Flexible(child: Text('OLA CLUB', overflow: TextOverflow.ellipsis, style: display(28, color: Colors.white))),
                   ]),
                   const SizedBox(height: 18),
                   Text('Gagnez des points à chaque passage', style: display(26, color: Colors.white)),

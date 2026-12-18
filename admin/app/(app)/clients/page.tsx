@@ -84,7 +84,7 @@ export default function ClientsPage() {
                 {data.items.map((c) => (
                   <tr key={c.id}>
                     <Td>
-                      <Link href={`/clients/fiche/?id=${c.id}`} className="font-bold text-ola-green hover:underline">
+                      <Link href={`/clients/fiche/?id=${c.id}`} className="font-bold text-ola-brand hover:underline">
                         {c.name}
                       </Link>
                       <div className="text-xs text-ola-muted">{c.phone}</div>

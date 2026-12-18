@@ -10,7 +10,7 @@ async function bootstrap(): Promise<void> {
   app.enableCors({ origin: origins?.length ? origins : !process.env.NODE_ENV || process.env.NODE_ENV !== 'production' });
   const port = Number(process.env.PORT ?? 3000);
   await app.listen(port);
-  console.log(`OLA STATION API démarrée sur le port ${port}`);
+  console.log(`OLA CLUB API démarrée sur le port ${port}`);
 }
 
 void bootstrap();

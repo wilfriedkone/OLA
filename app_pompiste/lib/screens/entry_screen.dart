@@ -86,7 +86,7 @@ class _EntryScreenState extends State<EntryScreen> {
                   const SizedBox(height: 10),
                   Container(
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                    decoration: BoxDecoration(color: Ola.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: Ola.green, width: 2)),
+                    decoration: BoxDecoration(color: Ola.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: Ola.brand, width: 2)),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -124,7 +124,7 @@ class _EntryScreenState extends State<EntryScreen> {
                               style: TextStyle(fontSize: 14, color: missingPrice ? Ola.red : Ola.muted),
                             ),
                           ),
-                          Text('+${quote.points} pts', key: const Key('points'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Ola.green, fontFeatures: tabular)),
+                          Text('+${quote.points} pts', key: const Key('points'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Ola.brand, fontFeatures: tabular)),
                         ]),
                         if (quote.overVehicleCap) ...[
                           const SizedBox(height: 6),

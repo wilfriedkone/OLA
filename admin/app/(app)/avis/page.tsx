@@ -89,7 +89,7 @@ function ReviewCard({ review: r, onChange }: { review: Review; onChange: () => v
             <Stars rating={r.rating} /> <span className="text-sm text-ola-muted">sur {r.attendant ?? 'la station'}</span>
           </p>
           <p className="mt-1 text-sm text-ola-muted">
-            <Link href={`/clients/fiche/?id=${r.customer.id}`} className="font-bold text-ola-green hover:underline">{r.customer.name}</Link> · {r.customer.phone} · {r.passage.product}{' '}
+            <Link href={`/clients/fiche/?id=${r.customer.id}`} className="font-bold text-ola-brand hover:underline">{r.customer.name}</Link> · {r.customer.phone} · {r.passage.product}{' '}
             {fmtXof(r.passage.amountXof)} le {fmtDateTime(r.passage.occurredAt)}
           </p>
         </div>

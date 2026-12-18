@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display', weight: ['600', '800'], display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'OLA STATION · Back-office',
+  title: 'OLA CLUB · Back-office',
   description: 'Espace du gérant : passages, clients, avis, fidélité et personnel.',
   robots: { index: false, follow: false },
 };

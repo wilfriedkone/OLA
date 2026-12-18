@@ -1,25 +1,30 @@
 import type { Config } from 'tailwindcss';
 
-/** Couleurs de la charte OLA STATION (docs/03-charte-graphique.md). */
+/** Couleurs de la charte OLA CLUB (docs/03-charte-graphique.md). */
 export default {
   content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './lib/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
         ola: {
-          green: '#0B5D4B',
-          'green-dark': '#07402F',
-          'green-soft': '#E3F0EB',
-          amber: '#F2A516',
-          'amber-soft': '#FDF3DC',
-          ink: '#13201A',
-          muted: '#4A5A52',
-          ground: '#F4F5F0',
-          line: '#DCE1D9',
+          // Identité OLA CLUB : couleurs du logo OLA (bleu profond + orange).
+          brand: '#1F4A9E',
+          'brand-dark': '#163675',
+          'brand-soft': '#E6EDF8',
+          accent: '#F38B23',
+          'accent-soft': '#FEEBD8',
+          'accent-text': '#A4520A',
+          ink: '#14213D',
+          muted: '#4C5770',
+          ground: '#F3F6FB',
+          line: '#D9DFEA',
           red: '#B3261E',
           'red-soft': '#FBE9E7',
-          blue: '#2B6CB0',
-          'blue-soft': '#E3EDF8',
+          // États : vert = validé / actif ; bleu ciel = information.
+          success: '#1E8A4C',
+          'success-soft': '#E3F3E9',
+          info: '#0E7FB8',
+          'info-soft': '#E1F1FA',
         },
       },
       fontFamily: {

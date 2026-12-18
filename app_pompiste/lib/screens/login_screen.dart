@@ -45,7 +45,7 @@ class _LoginScreenState extends State<LoginScreen> {
     final state = context.watch<AppState>();
     final needsDevice = state.deviceId == null;
     return Scaffold(
-      backgroundColor: Ola.green,
+      backgroundColor: Ola.brand,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -60,10 +60,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       width: 48,
                       height: 48,
                       decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(14)),
-                      child: const Icon(Icons.water_drop_rounded, color: Ola.amber, size: 28),
+                      child: const Icon(Icons.water_drop_rounded, color: Ola.accent, size: 28),
                     ),
                     const SizedBox(width: 12),
-                    Flexible(child: Text('OLA STATION', overflow: TextOverflow.ellipsis, style: display(28, color: Colors.white))),
+                    Flexible(child: Text('OLA CLUB', overflow: TextOverflow.ellipsis, style: display(28, color: Colors.white))),
                   ]),
                   const SizedBox(height: 8),
                   Text('Espace pompiste', style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 16)),

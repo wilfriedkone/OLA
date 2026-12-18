@@ -1,11 +1,11 @@
 {
-    "name": "ola_client",
-    "short_name": "ola_client",
+    "name": "OLA CLUB",
+    "short_name": "OLA CLUB",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "App client OLA STATION",
+    "background_color": "#1F4A9E",
+    "theme_color": "#1F4A9E",
+    "description": "App client OLA CLUB",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

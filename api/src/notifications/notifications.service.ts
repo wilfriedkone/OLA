@@ -35,7 +35,7 @@ export class NotificationsService {
     const date = tx.occurredAt.toISOString().slice(0, 10).split('-').reverse().join('/');
     const reason = REASONS[tx.rejectionCode ?? ''] ?? 'passage refusé';
     const text =
-      `OLA ${tx.station.name} : votre passage ${tx.product.name} de ${formatXof(tx.amountXof)} du ${date} n'a pas été validé (${reason}). ` +
+      `OLA CLUB : votre passage ${tx.product.name} de ${formatXof(tx.amountXof)} du ${date} à ${tx.station.name} n'a pas été validé (${reason}). ` +
       `Aucun point n'a été ajouté. Renseignez-vous à la station.`;
     await this.sendSms(tx.customer.id, tx.customer.phone, 'offline_tx_rejected', text, { transactionId });
   }

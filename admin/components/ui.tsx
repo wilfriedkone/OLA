@@ -32,10 +32,10 @@ export function Card({ children, className = '', title, action }: { children: Re
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'danger' | 'ghost'; busy?: boolean };
 export function Button({ variant = 'primary', busy, className = '', children, disabled, ...rest }: ButtonProps) {
   const styles = {
-    primary: 'bg-ola-green text-white hover:bg-ola-green-dark',
-    secondary: 'border-2 border-ola-green bg-white text-ola-green hover:bg-ola-green-soft',
+    primary: 'bg-ola-brand text-white hover:bg-ola-brand-dark',
+    secondary: 'border-2 border-ola-brand bg-white text-ola-brand hover:bg-ola-brand-soft',
     danger: 'bg-ola-red-soft text-ola-red hover:bg-[#f6d6d2]',
-    ghost: 'text-ola-green hover:bg-ola-green-soft',
+    ghost: 'text-ola-brand hover:bg-ola-brand-soft',
   }[variant];
   return (
     <button
@@ -61,20 +61,20 @@ export function Field({ label, children, hint, htmlFor }: { label: string; child
   );
 }
 
-const inputCls = 'h-10 rounded-xl border-2 border-ola-line bg-white px-3 text-sm focus:border-ola-green focus:outline-none';
+const inputCls = 'h-10 rounded-xl border-2 border-ola-line bg-white px-3 text-sm focus:border-ola-brand focus:outline-none';
 /** Pleine largeur par défaut ; une largeur passée en classe (w-40, w-auto…) la remplace. */
 const width = (c?: string) => (c && /(^|\s)w-/.test(c) ? '' : 'w-full');
 export const Input = (p: React.InputHTMLAttributes<HTMLInputElement>) => <input {...p} className={`${inputCls} ${width(p.className)} ${p.className ?? ''}`} />;
 export const Select = (p: React.SelectHTMLAttributes<HTMLSelectElement>) => <select {...p} className={`${inputCls} pr-8 ${width(p.className)} ${p.className ?? ''}`} />;
 export const Textarea = (p: React.TextareaHTMLAttributes<HTMLTextAreaElement>) => (
-  <textarea {...p} className={`w-full rounded-xl border-2 border-ola-line bg-white px-3 py-2 text-sm focus:border-ola-green focus:outline-none ${p.className ?? ''}`} />
+  <textarea {...p} className={`w-full rounded-xl border-2 border-ola-line bg-white px-3 py-2 text-sm focus:border-ola-brand focus:outline-none ${p.className ?? ''}`} />
 );
 
 const TONES = {
-  green: 'bg-ola-green-soft text-ola-green',
-  amber: 'bg-ola-amber-soft text-[#7A5A00]',
+  green: 'bg-ola-success-soft text-ola-success',
+  amber: 'bg-ola-accent-soft text-ola-accent-text',
   red: 'bg-ola-red-soft text-[#8C1D18]',
-  blue: 'bg-ola-blue-soft text-ola-blue',
+  blue: 'bg-ola-info-soft text-ola-info',
   gray: 'bg-ola-ground text-ola-muted',
 } as const;
 export function Badge({ tone = 'gray', children }: { tone?: keyof typeof TONES; children: ReactNode }) {
@@ -91,7 +91,7 @@ export const StatusBadge = ({ status }: { status: string }) => <Badge tone={STAT
 export function Stars({ rating }: { rating: number }) {
   return (
     <span className="whitespace-nowrap font-bold" aria-label={`${rating} sur 5`}>
-      <span className="text-ola-amber">{'★'.repeat(rating)}</span>
+      <span className="text-ola-accent">{'★'.repeat(rating)}</span>
       <span className="text-ola-line">{'★'.repeat(5 - rating)}</span>
     </span>
   );
@@ -123,7 +123,7 @@ export function Empty({ title, text }: { title: string; text?: string }) {
 export function Loading() {
   return (
     <div className="flex items-center gap-2 px-2 py-8 text-sm text-ola-muted">
-      <span className="h-4 w-4 animate-spin rounded-full border-2 border-ola-green border-t-transparent" aria-hidden /> Chargement…
+      <span className="h-4 w-4 animate-spin rounded-full border-2 border-ola-brand border-t-transparent" aria-hidden /> Chargement…
     </div>
   );
 }

@@ -62,17 +62,17 @@ export function Shell({ children }: { children: ReactNode }) {
     <MeContext.Provider value={me}>
       <div className="flex min-h-screen flex-col lg:flex-row">
         <div className="flex items-center justify-between bg-ola-ink px-4 py-3 text-white lg:hidden">
-          <span className="font-display text-lg font-extrabold">OLA STATION</span>
+          <span className="font-display text-lg font-extrabold">OLA CLUB</span>
           <button onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} className="rounded-lg px-3 py-1.5 text-sm font-bold ring-1 ring-white/30">
             Menu
           </button>
         </div>
         <nav aria-label="Menu principal" className={`${menuOpen ? 'block' : 'hidden'} w-full shrink-0 bg-ola-ink px-3 py-5 text-white lg:block lg:w-60 lg:py-6`}>
           <div className="mb-6 hidden items-center gap-2.5 px-2 lg:flex">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ola-green text-lg text-ola-amber" aria-hidden>
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ola-brand text-lg text-ola-accent" aria-hidden>
               ●
             </span>
-            <span className="font-display text-lg font-extrabold">OLA STATION</span>
+            <span className="font-display text-lg font-extrabold">OLA CLUB</span>
           </div>
           <ul className="flex flex-col gap-0.5">
             {NAV.map((n) => {
@@ -82,11 +82,11 @@ export function Shell({ children }: { children: ReactNode }) {
                   <Link
                     href={n.href}
                     aria-current={active(n.href) ? 'page' : undefined}
-                    className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-sm ${active(n.href) ? 'bg-ola-green font-bold' : 'text-[#D5DDD8] hover:bg-white/5'}`}
+                    className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-sm ${active(n.href) ? 'bg-ola-brand font-bold' : 'text-[#D5DDD8] hover:bg-white/5'}`}
                   >
                     {n.label}
                     {count > 0 && (
-                      <span className={`rounded-full px-2 text-xs font-extrabold ${n.badge === 'alerts' ? 'bg-ola-red text-white' : 'bg-ola-amber text-ola-ink'}`}>{count}</span>
+                      <span className={`rounded-full px-2 text-xs font-extrabold ${n.badge === 'alerts' ? 'bg-ola-red text-white' : 'bg-ola-accent text-ola-ink'}`}>{count}</span>
                     )}
                   </Link>
                 </li>
@@ -97,11 +97,11 @@ export function Shell({ children }: { children: ReactNode }) {
             <p className="font-bold">
               {me.user.firstName} {me.user.lastName}
             </p>
-            <p className="text-[#B8C5BE]">
+            <p className="text-[#B9C6E0]">
               {ROLE_LABELS[me.user.role] ?? me.user.role}
               {me.user.station ? ` · ${me.user.station.name}` : ''}
             </p>
-            <button onClick={logout} className="mt-3 text-sm font-bold text-ola-amber hover:underline">
+            <button onClick={logout} className="mt-3 text-sm font-bold text-ola-accent hover:underline">
               Se déconnecter
             </button>
           </div>

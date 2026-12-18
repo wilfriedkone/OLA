@@ -24,7 +24,7 @@ class OlaPompisteApp extends StatelessWidget {
     return ChangeNotifierProvider.value(
       value: state,
       child: MaterialApp(
-        title: 'OLA Pompiste',
+        title: 'OLA CLUB Pompiste',
         debugShowCheckedModeBanner: false,
         theme: olaTheme(),
         home: const _Root(),

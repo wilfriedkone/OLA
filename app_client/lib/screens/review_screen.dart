@@ -59,8 +59,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
           Row(children: [
             CircleAvatar(
               radius: 28,
-              backgroundColor: Ola.greenSoft,
-              child: Text(t.attendantFirstName.characters.first, style: display(22, color: Ola.green)),
+              backgroundColor: Ola.brandSoft,
+              child: Text(t.attendantFirstName.characters.first, style: display(22, color: Ola.brand)),
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -87,11 +87,11 @@ class _ReviewScreenState extends State<ReviewScreen> {
                     width: 58,
                     height: 58,
                     decoration: BoxDecoration(
-                      color: i <= _rating ? Ola.amberSoft : Ola.ground,
+                      color: i <= _rating ? Ola.accentSoft : Ola.ground,
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: i == _rating ? const Color(0xFFC98700) : Colors.transparent, width: 2),
+                      border: Border.all(color: i == _rating ? Ola.accent : Colors.transparent, width: 2),
                     ),
-                    child: Icon(i <= _rating ? Icons.star_rounded : Icons.star_outline_rounded, size: 34, color: i <= _rating ? Ola.amber : Ola.muted),
+                    child: Icon(i <= _rating ? Icons.star_rounded : Icons.star_outline_rounded, size: 34, color: i <= _rating ? Ola.accent : Ola.muted),
                   ),
                 ),
               ),
@@ -108,9 +108,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 label: Text(e.value),
                 selected: _selected.contains(e.key),
                 showCheckmark: false,
-                selectedColor: Ola.greenSoft,
-                side: BorderSide(color: _selected.contains(e.key) ? Ola.green : Ola.line, width: 2),
-                labelStyle: TextStyle(fontWeight: FontWeight.w700, color: _selected.contains(e.key) ? Ola.green : Ola.ink),
+                selectedColor: Ola.brandSoft,
+                side: BorderSide(color: _selected.contains(e.key) ? Ola.brand : Ola.line, width: 2),
+                labelStyle: TextStyle(fontWeight: FontWeight.w700, color: _selected.contains(e.key) ? Ola.brand : Ola.ink),
                 onSelected: (on) => setState(() => on ? _selected.add(e.key) : _selected.remove(e.key)),
               ),
           ]),

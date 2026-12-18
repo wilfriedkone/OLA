@@ -120,7 +120,7 @@ export default function PassagesPage() {
                       )}
                     </Td>
                     <Td>
-                      <Link href={`/clients/fiche/?id=${t.customer.id}`} className="font-bold text-ola-green hover:underline">
+                      <Link href={`/clients/fiche/?id=${t.customer.id}`} className="font-bold text-ola-brand hover:underline">
                         {t.customer.name}
                       </Link>
                       <div className="text-xs text-ola-muted">{t.customer.phone}</div>

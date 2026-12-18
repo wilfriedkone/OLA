@@ -1,6 +1,8 @@
-# Charte graphique — OLA STATION (v0.1)
+# Charte graphique — OLA CLUB (v0.2)
 
-Maquettes interactives : canvas « OLA STATION Maquettes » (lien partagé dans le suivi du projet).
+Nom de l'application : **OLA CLUB**, le programme de fidélité des stations OLA. Couleurs reprises du logo OLA
+(bleu profond et orange). Si d'autres stations OLA rejoignent le programme, le nom de la station s'affichera
+sous « OLA CLUB » ; pour la station pilote Ola Latrie, on garde « OLA CLUB » seul.
 
 Principe : **lisible en plein soleil, utilisable d'une main, sur des téléphones Android d'entrée de gamme.**
 
@@ -8,21 +10,23 @@ Principe : **lisible en plein soleil, utilisable d'une main, sur des téléphone
 
 | Rôle | Nom | Hex | Usage |
 |---|---|---|---|
-| Primaire | Vert station | `#0B5D4B` | Actions principales, en-têtes, succès |
-| Accent | Ambre | `#F2A516` | Points, cadeaux, écran remis au client (PIN) |
-| Texte | Encre | `#13201A` | Tout le texte principal |
-| Texte secondaire | Gris vert | `#4A5A52` | Libellés, aides |
-| Fond | Fond | `#F4F5F0` | Fond des écrans |
+| Primaire | Bleu OLA | `#1F4A9E` | Actions principales, en-têtes (foncé `#163675`, clair `#E6EDF8`) |
+| Accent | Orange OLA | `#F38B23` | Points, cadeaux, écran remis au client (PIN) |
+| Texte sur fond orange clair | Orange foncé | `#A4520A` | Dates, mentions sur `#FEEBD8` ou sur blanc |
+| Texte | Encre | `#14213D` | Tout le texte principal |
+| Texte secondaire | Gris bleu | `#4C5770` | Libellés, aides |
+| Fond | Fond | `#F3F6FB` | Fond des écrans |
 | Surface | Blanc | `#FFFFFF` | Cartes, champs |
-| Bordure | | `#DCE1D9` | Champs, boutons non sélectionnés |
+| Bordure | | `#D9DFEA` | Champs, boutons non sélectionnés |
+| Succès | Vert | `#1E8A4C` | En ligne, passage validé, statut « actif » (fond `#E3F3E9`) |
+| Info | Bleu ciel | `#0E7FB8` | Hors ligne, passages en attente (fond `#E1F1FA`) |
 | Alerte | Rouge | `#B3261E` | Erreurs, alertes critiques (fond `#FBE9E7`) |
-| Info | Bleu | `#2B6CB0` | Hors ligne, passages en attente (fond `#E3EDF8`) |
-| Sélection | Vert clair | `#E3F0EB` | Fond d'un choix sélectionné |
-| Fond points | Ambre clair | `#FDF3DC` | Carte client, cadeaux |
+| Fond points | Orange clair | `#FEEBD8` | Carte client, cadeaux |
 
 Niveaux (fond / texte) : Bronze `#F3E3D3` / `#7A4519` · Silver `#E4E8EB` / `#3E4850` · Gold `#F8EAC4` / `#7A5A00`.
 
-Règle : jamais de texte ambre sur blanc (contraste insuffisant). L'ambre est un fond, avec du texte encre dessus.
+Règle : jamais de texte orange `#F38B23` sur blanc (contraste insuffisant). L'orange s'utilise en fond,
+sur fond sombre, ou en `#A4520A` pour du texte.
 
 ## Typographie
 

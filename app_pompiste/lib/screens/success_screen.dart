@@ -24,7 +24,7 @@ class SuccessScreen extends StatelessWidget {
     final summary = [draft.customer.displayName, '${draft.product.name} ${formatXof(draft.amountXof)}', ?liters].join(' · ');
 
     return Scaffold(
-      backgroundColor: queued ? Ola.blue : Ola.green,
+      backgroundColor: queued ? Ola.info : Ola.success,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 32, 24, 16),
@@ -34,7 +34,7 @@ class SuccessScreen extends StatelessWidget {
                 width: 96,
                 height: 96,
                 decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                child: Icon(queued ? Icons.schedule_rounded : Icons.check_rounded, size: 56, color: queued ? Ola.blue : Ola.green),
+                child: Icon(queued ? Icons.schedule_rounded : Icons.check_rounded, size: 56, color: queued ? Ola.info : Ola.success),
               ),
               const SizedBox(height: 18),
               Text(queued ? 'Passage gardé' : 'Passage enregistré', key: const Key('successTitle'), textAlign: TextAlign.center, style: display(32, color: Colors.white)),
@@ -47,7 +47,7 @@ class SuccessScreen extends StatelessWidget {
                 child: Column(children: [
                   Row(children: [
                     Expanded(child: Text(queued ? 'Points prévus' : 'Points gagnés', style: const TextStyle(color: Ola.muted, fontSize: 15))),
-                    Text('+$points', key: const Key('successPoints'), style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w800, color: Ola.green, fontFeatures: tabular)),
+                    Text('+$points', key: const Key('successPoints'), style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w800, color: Ola.brand, fontFeatures: tabular)),
                   ]),
                   const SizedBox(height: 6),
                   if (validated != null)
@@ -58,7 +58,7 @@ class SuccessScreen extends StatelessWidget {
                   if (queued)
                     const Text(
                       "Pas de réseau : le passage est gardé dans le téléphone et sera envoyé automatiquement. Le code du client sera vérifié à l'envoi.",
-                      style: TextStyle(color: Ola.blue, fontWeight: FontWeight.w600),
+                      style: TextStyle(color: Ola.info, fontWeight: FontWeight.w600),
                     ),
                   if (validated?.tierUp != null) ...[
                     const SizedBox(height: 12),
@@ -86,7 +86,7 @@ class SuccessScreen extends StatelessWidget {
                         icon: const Icon(Icons.card_giftcard_rounded),
                         label: const Text('Remettre maintenant'),
                         style: FilledButton.styleFrom(
-                          backgroundColor: Ola.amber,
+                          backgroundColor: Ola.accent,
                           foregroundColor: Ola.ink,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                           textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
@@ -101,7 +101,7 @@ class SuccessScreen extends StatelessWidget {
                 key: const Key('nextCustomer'),
                 label: 'Client suivant',
                 color: Colors.white,
-                textColor: queued ? Ola.blue : Ola.green,
+                textColor: queued ? Ola.info : Ola.success,
                 onPressed: () => Navigator.of(context).popUntil((r) => r.isFirst),
               ),
             ],
@@ -121,9 +121,9 @@ class _Highlight extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      decoration: BoxDecoration(color: Ola.amberSoft, borderRadius: BorderRadius.circular(14)),
+      decoration: BoxDecoration(color: Ola.accentSoft, borderRadius: BorderRadius.circular(14)),
       child: Row(children: [
-        Icon(icon, color: const Color(0xFF9A6A00)),
+        Icon(icon, color: Ola.accentText),
         const SizedBox(width: 12),
         Expanded(child: Text(text, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600))),
       ]),

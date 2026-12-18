@@ -41,7 +41,7 @@ export class OtpService {
     await this.prisma.otpChallenge.create({
       data: { phone, purpose, codeHash: otpDigest(phone, code), expiresAt },
     });
-    await this.sms.send(phone, `OLA : votre code est ${code}. Valable ${config.otp.ttlMinutes} minutes. Ne le partagez avec personne.`);
+    await this.sms.send(phone, `OLA CLUB : votre code est ${code}. Valable ${config.otp.ttlMinutes} minutes. Ne le partagez avec personne.`);
     return { expiresAt, retryAfterSeconds: config.otp.resendSeconds };
   }
 

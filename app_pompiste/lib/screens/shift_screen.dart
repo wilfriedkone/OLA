@@ -70,12 +70,12 @@ class _IndexFieldState extends State<_IndexField> {
                       if (mounted) setState(() => _busy = false);
                     },
               style: IconButton.styleFrom(
-                backgroundColor: widget.photoTaken ? Ola.greenSoft : Ola.surface,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: widget.photoTaken ? Ola.green : Ola.line, width: 2)),
+                backgroundColor: widget.photoTaken ? Ola.brandSoft : Ola.surface,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: widget.photoTaken ? Ola.brand : Ola.line, width: 2)),
               ),
               icon: _busy
                   ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5))
-                  : Icon(widget.photoTaken ? Icons.check_circle_rounded : Icons.photo_camera_outlined, color: widget.photoTaken ? Ola.green : Ola.ink),
+                  : Icon(widget.photoTaken ? Icons.check_circle_rounded : Icons.photo_camera_outlined, color: widget.photoTaken ? Ola.brand : Ola.ink),
             ),
           ),
         ]),
@@ -272,7 +272,7 @@ class _ShiftCloseScreenState extends State<ShiftCloseScreen> with _ReadingsForm 
             Text('Service ouvert à $started. Recopiez le compteur de chaque pistolet.', style: const TextStyle(color: Ola.muted)),
             if (state.pendingCount > 0) ...[
               const SizedBox(height: 8),
-              Text('${state.pendingCount} passage(s) en attente seront envoyés avant la fermeture.', style: const TextStyle(color: Ola.blue, fontWeight: FontWeight.w600)),
+              Text('${state.pendingCount} passage(s) en attente seront envoyés avant la fermeture.', style: const TextStyle(color: Ola.info, fontWeight: FontWeight.w600)),
             ],
             const SizedBox(height: 14),
             for (final n in shift.nozzles)
@@ -305,7 +305,7 @@ class ShiftResultScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final gap = shift.reconciliation.any((r) => r.overCaptured);
     return Scaffold(
-      backgroundColor: gap ? Ola.red : Ola.green,
+      backgroundColor: gap ? Ola.red : Ola.brand,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 28, 20, 16),
@@ -331,7 +331,7 @@ class ShiftResultScreen extends StatelessWidget {
                     if (r.overCaptured)
                       const Text('ÉCART', style: TextStyle(color: Ola.red, fontWeight: FontWeight.w800))
                     else
-                      Text('${(r.captureRate * 100).round()} % clients', style: const TextStyle(color: Ola.green, fontWeight: FontWeight.w800)),
+                      Text('${(r.captureRate * 100).round()} % clients', style: const TextStyle(color: Ola.brand, fontWeight: FontWeight.w800)),
                   ]),
                   const SizedBox(height: 6),
                   _line('Sortis des pompes', formatLiters((r.pumpedLiters * 100).round())),
@@ -339,7 +339,7 @@ class ShiftResultScreen extends StatelessWidget {
                 ]),
               ),
             const Spacer(),
-            BigButton(key: const Key('shiftDone'), label: 'Terminé', color: Colors.white, textColor: gap ? Ola.red : Ola.green, onPressed: () => Navigator.of(context).popUntil((r) => r.isFirst)),
+            BigButton(key: const Key('shiftDone'), label: 'Terminé', color: Colors.white, textColor: gap ? Ola.red : Ola.brand, onPressed: () => Navigator.of(context).popUntil((r) => r.isFirst)),
           ]),
         ),
       ),

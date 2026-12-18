@@ -95,7 +95,7 @@ class _RedeemScreenState extends State<RedeemScreen> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: Material(
-                    color: Ola.amberSoft,
+                    color: Ola.accentSoft,
                     borderRadius: BorderRadius.circular(16),
                     child: InkWell(
                       key: Key('reward-${r.id}'),
@@ -104,7 +104,7 @@ class _RedeemScreenState extends State<RedeemScreen> {
                       child: Padding(
                         padding: const EdgeInsets.all(16),
                         child: Row(children: [
-                          const Icon(Icons.card_giftcard_rounded, color: Color(0xFF9A6A00), size: 30),
+                          const Icon(Icons.card_giftcard_rounded, color: Ola.accentText, size: 30),
                           const SizedBox(width: 14),
                           Expanded(child: Text(r.name, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800))),
                           Text('${r.pointsCost} pts', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, fontFeatures: tabular)),
@@ -126,7 +126,7 @@ class _RedeemScreenState extends State<RedeemScreen> {
       backgroundColor: Ola.surface,
       body: Column(children: [
         Container(
-          color: Ola.amber,
+          color: Ola.accent,
           width: double.infinity,
           padding: EdgeInsets.fromLTRB(20, MediaQuery.paddingOf(context).top + 16, 20, 16),
           child: const Row(children: [
@@ -213,7 +213,7 @@ class _RedeemedScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Ola.green,
+      backgroundColor: Ola.brand,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 32, 24, 16),
@@ -221,7 +221,7 @@ class _RedeemedScreen extends StatelessWidget {
             Container(
               width: 96,
               height: 96,
-              decoration: const BoxDecoration(color: Ola.amber, shape: BoxShape.circle),
+              decoration: const BoxDecoration(color: Ola.accent, shape: BoxShape.circle),
               child: const Icon(Icons.card_giftcard_rounded, size: 52, color: Ola.ink),
             ),
             const SizedBox(height: 18),
@@ -243,7 +243,7 @@ class _RedeemedScreen extends StatelessWidget {
                   Text('${groupThousands(result.newBalance)} pts', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, fontFeatures: tabular)),
                 ]),
                 const SizedBox(height: 12),
-                const Text('Donnez le cadeau au client maintenant.', style: TextStyle(color: Ola.green, fontWeight: FontWeight.w700)),
+                const Text('Donnez le cadeau au client maintenant.', style: TextStyle(color: Ola.brand, fontWeight: FontWeight.w700)),
               ]),
             ),
             const Spacer(),
@@ -251,7 +251,7 @@ class _RedeemedScreen extends StatelessWidget {
               key: const Key('redeemDone'),
               label: 'Client suivant',
               color: Colors.white,
-              textColor: Ola.green,
+              textColor: Ola.brand,
               onPressed: () => Navigator.of(context).popUntil((r) => r.isFirst),
             ),
           ]),

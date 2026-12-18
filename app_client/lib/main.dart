@@ -23,7 +23,7 @@ class OlaClientApp extends StatelessWidget {
     return ChangeNotifierProvider.value(
       value: state,
       child: MaterialApp(
-        title: 'OLA',
+        title: 'OLA CLUB',
         debugShowCheckedModeBanner: false,
         theme: olaTheme(),
         home: const _Root(),

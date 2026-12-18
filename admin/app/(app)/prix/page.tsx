@@ -84,7 +84,7 @@ function PriceCard({ product: p, stationId, onSaved }: { product: ProductPrice; 
       {error && <ErrorBox message={error} />}
       {p.history.length > 0 && (
         <details className="mt-3 text-sm">
-          <summary className="cursor-pointer font-bold text-ola-green">Historique des prix</summary>
+          <summary className="cursor-pointer font-bold text-ola-brand">Historique des prix</summary>
           <ul className="mt-2 divide-y divide-ola-ground">
             {p.history.map((h, i) => (
               <li key={i} className="flex justify-between py-1.5">

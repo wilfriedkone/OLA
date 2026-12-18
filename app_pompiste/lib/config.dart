@@ -1,7 +1,7 @@
 /// Configuration fournie à la compilation :
 ///   flutter run --dart-define=API_URL=https://api.exemple.ci --dart-define=DEVICE_ID=...
 class AppConfig {
-  /// Adresse du serveur OLA STATION.
+  /// Adresse du serveur OLA CLUB.
   /// « same-origin » : version web servie à la même adresse que le serveur.
   static const apiUrl = String.fromEnvironment('API_URL', defaultValue: 'http://localhost:3000');
 

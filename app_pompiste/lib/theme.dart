@@ -3,20 +3,26 @@ import 'package:material_ui/material_ui.dart';
 
 /// Couleurs de la charte (docs/03-charte-graphique.md).
 class Ola {
-  static const green = Color(0xFF0B5D4B);
-  static const amber = Color(0xFFF2A516);
-  static const ink = Color(0xFF13201A);
-  static const muted = Color(0xFF4A5A52);
-  static const ground = Color(0xFFF4F5F0);
+  // Identité OLA CLUB : couleurs du logo OLA (bleu profond + orange).
+  static const brand = Color(0xFF1F4A9E);
+  static const brandDark = Color(0xFF163675);
+  static const brandSoft = Color(0xFFE6EDF8);
+  static const accent = Color(0xFFF38B23);
+  static const accentSoft = Color(0xFFFEEBD8);
+  static const accentText = Color(0xFFA4520A);
+  static const ink = Color(0xFF14213D);
+  static const muted = Color(0xFF4C5770);
+  static const ground = Color(0xFFF3F6FB);
   static const surface = Color(0xFFFFFFFF);
-  static const line = Color(0xFFDCE1D9);
+  static const line = Color(0xFFD9DFEA);
   static const red = Color(0xFFB3261E);
   static const redSoft = Color(0xFFFBE9E7);
-  static const blue = Color(0xFF2B6CB0);
-  static const blueSoft = Color(0xFFE3EDF8);
-  static const greenSoft = Color(0xFFE3F0EB);
-  static const amberSoft = Color(0xFFFDF3DC);
-  static const keySoft = Color(0xFFE6E9E2);
+  // États : vert = en ligne / validé ; bleu ciel = en attente d'envoi (hors ligne).
+  static const success = Color(0xFF1E8A4C);
+  static const successSoft = Color(0xFFE3F3E9);
+  static const info = Color(0xFF0E7FB8);
+  static const infoSoft = Color(0xFFE1F1FA);
+  static const keySoft = Color(0xFFE6EAF2);
 
   static const tierColors = {
     'Bronze': (Color(0xFFF3E3D3), Color(0xFF7A4519)),
@@ -37,7 +43,7 @@ const tabular = [FontFeature.tabularFigures()];
 
 ThemeData olaTheme() {
   final base = ThemeData(
-    colorScheme: ColorScheme.fromSeed(seedColor: Ola.green, primary: Ola.green, surface: Ola.surface, error: Ola.red),
+    colorScheme: ColorScheme.fromSeed(seedColor: Ola.brand, primary: Ola.brand, surface: Ola.surface, error: Ola.red),
     scaffoldBackgroundColor: Ola.ground,
     useMaterial3: true,
   );
@@ -49,7 +55,7 @@ ThemeData olaTheme() {
       fillColor: Ola.surface,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 18),
       enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: Ola.line, width: 2)),
-      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: Ola.green, width: 2)),
+      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: Ola.brand, width: 2)),
       errorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: Ola.red, width: 2)),
       focusedErrorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: Ola.red, width: 2)),
     ),

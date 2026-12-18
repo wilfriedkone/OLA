@@ -41,7 +41,7 @@ class _HomeScreenState extends State<HomeScreen> {
         selectedIndex: _tab,
         onDestinationSelected: (i) => setState(() => _tab = i),
         backgroundColor: Ola.surface,
-        indicatorColor: Ola.greenSoft,
+        indicatorColor: Ola.brandSoft,
         destinations: const [
           NavigationDestination(icon: Icon(Icons.credit_card_rounded), label: 'Ma carte'),
           NavigationDestination(icon: Icon(Icons.history_rounded), label: 'Historique'),
@@ -87,7 +87,7 @@ class _CardTab extends StatelessWidget {
         const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(color: Ola.green, borderRadius: BorderRadius.circular(22)),
+          decoration: BoxDecoration(color: Ola.brand, borderRadius: BorderRadius.circular(22)),
           child: Row(children: [
             Container(
               padding: const EdgeInsets.all(8),
@@ -123,7 +123,7 @@ class _CardTab extends StatelessWidget {
         const SizedBox(height: 14),
         if (ready.isNotEmpty)
           _InfoCard(
-            color: Ola.amberSoft,
+            color: Ola.accentSoft,
             icon: Icons.card_giftcard_rounded,
             title: ready.length == 1 ? 'Cadeau disponible : ${ready.first.name}' : '${ready.length} cadeaux disponibles',
             text: 'Demandez-le au pompiste à votre prochain passage, avec votre code secret.',
@@ -146,11 +146,11 @@ class _CardTab extends StatelessWidget {
                   value: (p.pointsBalance / next.pointsCost).clamp(0, 1).toDouble(),
                   minHeight: 10,
                   backgroundColor: Ola.ground,
-                  color: Ola.amber,
+                  color: Ola.accent,
                 ),
               ),
               const SizedBox(height: 8),
-              Text('Plus que ${next.pointsMissing} points', style: const TextStyle(color: Ola.green, fontWeight: FontWeight.w700)),
+              Text('Plus que ${next.pointsMissing} points', style: const TextStyle(color: Ola.brand, fontWeight: FontWeight.w700)),
             ]),
           ),
         ],
@@ -174,7 +174,7 @@ class _CardTab extends StatelessWidget {
                 Text(event.title, style: display(20, color: Colors.white)),
                 if (event.startsAt != null) ...[
                   const SizedBox(height: 4),
-                  Text(formatDateTime(event.startsAt!), style: const TextStyle(color: Ola.amber, fontWeight: FontWeight.w700)),
+                  Text(formatDateTime(event.startsAt!), style: const TextStyle(color: Ola.accent, fontWeight: FontWeight.w700)),
                 ],
                 const SizedBox(height: 6),
                 Text(event.body, style: TextStyle(color: Colors.white.withValues(alpha: 0.9))),
@@ -233,7 +233,7 @@ class _InfoCard extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Row(children: [
-            Icon(icon, color: const Color(0xFF9A6A00), size: 28),
+            Icon(icon, color: Ola.accentText, size: 28),
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -288,7 +288,7 @@ class _PassageTile extends StatelessWidget {
           Expanded(
             child: Text('${t.productName} · ${formatXof(t.amountXof)}', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
           ),
-          Text('+${t.pointsAwarded} pts', style: const TextStyle(color: Ola.green, fontWeight: FontWeight.w800, fontFeatures: tabular)),
+          Text('+${t.pointsAwarded} pts', style: const TextStyle(color: Ola.brand, fontWeight: FontWeight.w800, fontFeatures: tabular)),
         ]),
         const SizedBox(height: 4),
         Text(
@@ -304,7 +304,7 @@ class _PassageTile extends StatelessWidget {
               onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => ReviewScreen(passage: t))),
               icon: const Icon(Icons.star_outline_rounded),
               label: Text('Noter ${t.attendantFirstName}'),
-              style: OutlinedButton.styleFrom(foregroundColor: Ola.green, side: const BorderSide(color: Ola.green, width: 1.5)),
+              style: OutlinedButton.styleFrom(foregroundColor: Ola.brand, side: const BorderSide(color: Ola.brand, width: 1.5)),
             ),
           ),
         ],
@@ -334,12 +334,12 @@ class _RewardsTab extends StatelessWidget {
             margin: const EdgeInsets.only(bottom: 10),
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: r.available ? Ola.amberSoft : Ola.surface,
+              color: r.available ? Ola.accentSoft : Ola.surface,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: r.available ? Ola.amber : Ola.surface, width: 2),
+              border: Border.all(color: r.available ? Ola.accent : Ola.surface, width: 2),
             ),
             child: Row(children: [
-              Icon(r.available ? Icons.card_giftcard_rounded : Icons.lock_outline_rounded, color: r.available ? const Color(0xFF9A6A00) : Ola.muted),
+              Icon(r.available ? Icons.card_giftcard_rounded : Icons.lock_outline_rounded, color: r.available ? Ola.accentText : Ola.muted),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -351,7 +351,7 @@ class _RewardsTab extends StatelessWidget {
                         : r.tierRequired != null
                             ? 'Réservé à un niveau supérieur'
                             : 'Encore ${r.pointsMissing} points',
-                    style: TextStyle(color: r.available ? Ola.green : Ola.muted, fontWeight: FontWeight.w600),
+                    style: TextStyle(color: r.available ? Ola.brand : Ola.muted, fontWeight: FontWeight.w600),
                   ),
                 ]),
               ),
@@ -387,7 +387,7 @@ class _OffersTab extends StatelessWidget {
               Text(a.title, style: display(20, color: a.kind == 'EVENT' ? Colors.white : Ola.ink)),
               if (a.startsAt != null) ...[
                 const SizedBox(height: 4),
-                Text(formatDateTime(a.startsAt!), style: const TextStyle(color: Ola.amber, fontWeight: FontWeight.w700)),
+                Text(formatDateTime(a.startsAt!), style: TextStyle(color: a.kind == 'EVENT' ? Ola.accent : Ola.accentText, fontWeight: FontWeight.w700)),
               ],
               const SizedBox(height: 6),
               Text(a.body, style: TextStyle(color: a.kind == 'EVENT' ? Colors.white.withValues(alpha: 0.9) : Ola.ink)),
@@ -401,7 +401,7 @@ class _OffersTab extends StatelessWidget {
               ],
               if (a.claimed) ...[
                 const SizedBox(height: 8),
-                const Text('Cadeau déjà reçu ✓', style: TextStyle(color: Ola.amber, fontWeight: FontWeight.w700)),
+                Text('Cadeau déjà reçu ✓', style: TextStyle(color: a.kind == 'EVENT' ? Ola.accent : Ola.accentText, fontWeight: FontWeight.w700)),
               ],
             ]),
           ),
@@ -419,7 +419,7 @@ class _KindChip extends StatelessWidget {
     final label = switch (a.kind) { 'EVENT' => 'ÉVÉNEMENT', 'OFFER' => 'OFFRE', _ => 'INFO' };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-      decoration: BoxDecoration(color: Ola.amber, borderRadius: BorderRadius.circular(999)),
+      decoration: BoxDecoration(color: Ola.accent, borderRadius: BorderRadius.circular(999)),
       child: Text(a.hasClaimableGift ? '$label · CADEAU' : label, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Ola.ink)),
     );
   }

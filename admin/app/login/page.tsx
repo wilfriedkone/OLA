@@ -28,11 +28,11 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-ola-green px-4 py-10">
+    <main className="flex min-h-screen items-center justify-center bg-ola-brand px-4 py-10">
       <div className="w-full max-w-sm">
         <div className="mb-6 text-white">
-          <p className="font-display text-3xl font-extrabold">OLA STATION</p>
-          <p className="mt-1 text-[#CFE3DB]">Espace du gérant</p>
+          <p className="font-display text-3xl font-extrabold">OLA CLUB</p>
+          <p className="mt-1 text-[#CDDAF0]">Espace du gérant</p>
         </div>
         <form onSubmit={submit} className="flex flex-col gap-4 rounded-2xl bg-white p-6">
           <Field label="Numéro de téléphone" htmlFor="phone">

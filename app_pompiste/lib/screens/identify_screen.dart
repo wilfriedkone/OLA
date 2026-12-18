@@ -77,11 +77,11 @@ class _IdentifyScreenState extends State<IdentifyScreen> {
                   child: FilledButton(
                     key: const Key('scan'),
                     onPressed: _busy ? null : _scan,
-                    style: FilledButton.styleFrom(backgroundColor: Ola.green, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))),
+                    style: FilledButton.styleFrom(backgroundColor: Ola.brand, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))),
                     child: const Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.qr_code_scanner_rounded, size: 40, color: Ola.amber),
+                        Icon(Icons.qr_code_scanner_rounded, size: 40, color: Ola.accent),
                         SizedBox(height: 8),
                         Text('Scanner le QR code', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: Colors.white)),
                       ],
@@ -139,8 +139,8 @@ class _IdentifyScreenState extends State<IdentifyScreen> {
                 icon: const Icon(Icons.add_rounded),
                 label: const Text('Nouveau client (30 s)'),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: Ola.green,
-                  side: const BorderSide(color: Ola.green, width: 2),
+                  foregroundColor: Ola.brand,
+                  side: const BorderSide(color: Ola.brand, width: 2),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
                 ),
@@ -172,7 +172,7 @@ class _RecentRow extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
           ),
         ),
-        if (r.pending) const Padding(padding: EdgeInsets.only(right: 6), child: Icon(Icons.schedule_rounded, size: 16, color: Ola.blue)),
+        if (r.pending) const Padding(padding: EdgeInsets.only(right: 6), child: Icon(Icons.schedule_rounded, size: 16, color: Ola.info)),
         Text(time, style: const TextStyle(color: Ola.muted, fontFeatures: tabular)),
       ]),
     );
@@ -217,22 +217,22 @@ class _ShiftBanner extends StatelessWidget {
     final since = open ? '${shift.startedAt.hour.toString().padLeft(2, '0')}:${shift.startedAt.minute.toString().padLeft(2, '0')}' : '';
     final pumps = open ? ({for (final n in shift.nozzles) n.pumpNumber}.toList()..sort()).join(', ') : '';
     return Material(
-      color: open ? Ola.greenSoft : Ola.amberSoft,
+      color: open ? Ola.brandSoft : Ola.accentSoft,
       child: InkWell(
         key: Key(open ? 'shiftClose' : 'shiftOpen'),
         onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => open ? const ShiftCloseScreen() : const ShiftOpenScreen())),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           child: Row(children: [
-            Icon(open ? Icons.local_gas_station_rounded : Icons.play_circle_outline_rounded, color: open ? Ola.green : const Color(0xFF9A6A00)),
+            Icon(open ? Icons.local_gas_station_rounded : Icons.play_circle_outline_rounded, color: open ? Ola.brand : Ola.accentText),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
                 open ? 'Service ouvert depuis $since · pompe(s) $pumps' : 'Service non ouvert : relevez les compteurs',
-                style: TextStyle(fontWeight: FontWeight.w700, color: open ? Ola.green : const Color(0xFF6B4A00)),
+                style: TextStyle(fontWeight: FontWeight.w700, color: open ? Ola.brand : Ola.accentText),
               ),
             ),
-            Text(open ? 'Fermer' : 'Ouvrir', style: TextStyle(fontWeight: FontWeight.w800, decoration: TextDecoration.underline, color: open ? Ola.green : const Color(0xFF6B4A00))),
+            Text(open ? 'Fermer' : 'Ouvrir', style: TextStyle(fontWeight: FontWeight.w800, decoration: TextDecoration.underline, color: open ? Ola.brand : Ola.accentText)),
           ]),
         ),
       ),

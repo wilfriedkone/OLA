@@ -123,7 +123,7 @@ function RewardForm({ current, onDone }: { current: Reward | null; onDone: () =>
         </Field>
       </div>
       <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} className="h-4 w-4 accent-ola-green" />
+        <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} className="h-4 w-4 accent-ola-brand" />
         Proposé aux clients
       </label>
       {error && <ErrorBox message={error} />}

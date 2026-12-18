@@ -120,7 +120,7 @@ function ShiftCard({ shift: s, onChange }: { shift: Shift; onChange: () => void 
             <div key={r.productId} className={`rounded-xl px-3 py-2 ${r.overCaptured ? 'bg-ola-red-soft' : 'bg-ola-ground'}`}>
               <p className="flex justify-between font-bold">
                 {r.productName}
-                <span className={r.overCaptured ? 'text-ola-red' : 'text-ola-green'}>{r.overCaptured ? 'ÉCART' : `${Math.round(r.captureRate * 100)} % clients`}</span>
+                <span className={r.overCaptured ? 'text-ola-red' : 'text-ola-brand'}>{r.overCaptured ? 'ÉCART' : `${Math.round(r.captureRate * 100)} % clients`}</span>
               </p>
               <p className="tabular text-sm">
                 {fmtLiters(r.pumpedLiters)} sortis des pompes · <b className={r.overCaptured ? 'text-ola-red' : ''}>{fmtLiters(r.loyaltyLiters)}</b> pour des clients
@@ -131,7 +131,7 @@ function ShiftCard({ shift: s, onChange }: { shift: Shift; onChange: () => void 
       )}
 
       <details className="mt-3 text-sm">
-        <summary className="cursor-pointer font-bold text-ola-green">Index relevés ({s.nozzles.length} pistolet(s))</summary>
+        <summary className="cursor-pointer font-bold text-ola-brand">Index relevés ({s.nozzles.length} pistolet(s))</summary>
         <Table minWidth={480}>
           <thead>
             <tr>
@@ -151,8 +151,8 @@ function ShiftCard({ shift: s, onChange }: { shift: Shift; onChange: () => void 
                 <Td right>{n.start !== null && n.end !== null ? fmtLiters(n.end - n.start) : '—'}</Td>
                 <Td>
                   <span className="flex gap-2">
-                    {n.startPhoto && <button className="font-bold text-ola-green hover:underline" onClick={() => openPhoto(n.startPhoto!)}>début</button>}
-                    {n.endPhoto && <button className="font-bold text-ola-green hover:underline" onClick={() => openPhoto(n.endPhoto!)}>fin</button>}
+                    {n.startPhoto && <button className="font-bold text-ola-brand hover:underline" onClick={() => openPhoto(n.startPhoto!)}>début</button>}
+                    {n.endPhoto && <button className="font-bold text-ola-brand hover:underline" onClick={() => openPhoto(n.endPhoto!)}>fin</button>}
                     {!n.startPhoto && !n.endPhoto && <span className="text-ola-muted">—</span>}
                   </span>
                 </Td>
@@ -166,7 +166,7 @@ function ShiftCard({ shift: s, onChange }: { shift: Shift; onChange: () => void 
         <div className="mt-3 flex flex-wrap items-end gap-2">
           <div className="min-w-0 flex-1">
             <label htmlFor={`note-${s.id}`} className="text-sm font-semibold">Note (facultatif)</label>
-            <input id={`note-${s.id}`} value={note} onChange={(e) => setNote(e.target.value)} placeholder={gap ? 'ex. Écart expliqué : passage saisi deux fois' : 'ex. Compteurs vérifiés'} className="h-10 w-full rounded-xl border-2 border-ola-line px-3 text-sm focus:border-ola-green focus:outline-none" />
+            <input id={`note-${s.id}`} value={note} onChange={(e) => setNote(e.target.value)} placeholder={gap ? 'ex. Écart expliqué : passage saisi deux fois' : 'ex. Compteurs vérifiés'} className="h-10 w-full rounded-xl border-2 border-ola-line px-3 text-sm focus:border-ola-brand focus:outline-none" />
           </div>
           <Button busy={busy} onClick={review}>Valider le service</Button>
         </div>

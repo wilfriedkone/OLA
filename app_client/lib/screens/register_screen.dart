@@ -68,7 +68,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Créer ma carte OLA'), backgroundColor: Ola.green, foregroundColor: Colors.white),
+      appBar: AppBar(title: const Text('Créer ma carte OLA'), backgroundColor: Ola.brand, foregroundColor: Colors.white),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -90,15 +90,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 selected: _vehicle == v.key,
                 showCheckmark: false,
                 onSelected: (_) => setState(() => _vehicle = v.key),
-                selectedColor: Ola.greenSoft,
-                labelStyle: TextStyle(fontWeight: FontWeight.w700, color: _vehicle == v.key ? Ola.green : Ola.ink),
-                side: BorderSide(color: _vehicle == v.key ? Ola.green : Ola.line, width: 2),
+                selectedColor: Ola.brandSoft,
+                labelStyle: TextStyle(fontWeight: FontWeight.w700, color: _vehicle == v.key ? Ola.brand : Ola.ink),
+                side: BorderSide(color: _vehicle == v.key ? Ola.brand : Ola.line, width: 2),
               ),
           ]),
           const SizedBox(height: 18),
           Container(
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(color: Ola.amberSoft, borderRadius: BorderRadius.circular(14)),
+            decoration: BoxDecoration(color: Ola.accentSoft, borderRadius: BorderRadius.circular(14)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Text('Votre code secret', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
               const SizedBox(height: 4),

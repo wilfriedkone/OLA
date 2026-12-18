@@ -199,13 +199,13 @@ function SettingsCard({ settings, onSaved }: { settings: Settings; onSaved: () =
           </div>
         </fieldset>
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={s.requireOtpOnAssistedSignup} onChange={(e) => setS({ ...s, requireOtpOnAssistedSignup: e.target.checked })} className="h-4 w-4 accent-ola-green" />
+          <input type="checkbox" checked={s.requireOtpOnAssistedSignup} onChange={(e) => setS({ ...s, requireOtpOnAssistedSignup: e.target.checked })} className="h-4 w-4 accent-ola-brand" />
           Code SMS obligatoire pour l’inscription à la pompe (évite les faux numéros, coûte un SMS par inscription)
         </label>
         {error && <ErrorBox message={error} />}
         <div className="flex items-center gap-3">
           <Button type="submit" busy={busy}>Enregistrer</Button>
-          {saved && <span className="text-sm font-bold text-ola-green" role="status">Paramètres enregistrés</span>}
+          {saved && <span className="text-sm font-bold text-ola-brand" role="status">Paramètres enregistrés</span>}
         </div>
       </form>
     </Card>

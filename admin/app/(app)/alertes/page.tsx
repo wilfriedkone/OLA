@@ -22,8 +22,8 @@ interface Alert {
 
 const SEVERITY = {
   CRITICAL: { label: 'Critique', tone: 'red' as const, bar: 'bg-ola-red' },
-  WARNING: { label: 'À vérifier', tone: 'amber' as const, bar: 'bg-ola-amber' },
-  INFO: { label: 'Info', tone: 'blue' as const, bar: 'bg-ola-blue' },
+  WARNING: { label: 'À vérifier', tone: 'amber' as const, bar: 'bg-ola-accent' },
+  INFO: { label: 'Info', tone: 'blue' as const, bar: 'bg-ola-info' },
 };
 
 /** Phrase lisible à partir des détails techniques de l'alerte. */
@@ -85,7 +85,7 @@ export default function AlertesPage() {
                     {a.customer && (
                       <>
                         {' · client : '}
-                        <Link href={`/clients/fiche/?id=${a.customer.id}`} className="font-bold text-ola-green hover:underline">{a.customer.name}</Link> ({a.customer.phone})
+                        <Link href={`/clients/fiche/?id=${a.customer.id}`} className="font-bold text-ola-brand hover:underline">{a.customer.name}</Link> ({a.customer.phone})
                       </>
                     )}
                   </p>

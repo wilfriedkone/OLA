@@ -69,7 +69,7 @@ class _PinScreenState extends State<PinScreen> {
       body: Column(
         children: [
           Container(
-            color: Ola.amber,
+            color: Ola.accent,
             width: double.infinity,
             padding: EdgeInsets.fromLTRB(20, MediaQuery.paddingOf(context).top + 16, 20, 16),
             child: Row(children: [
@@ -93,7 +93,7 @@ class _PinScreenState extends State<PinScreen> {
                 _line('Somme', formatXof(d.amountXof)),
                 if (q.centiliters != null) _line('Litres', formatLiters(q.centiliters!)),
                 const Divider(color: Ola.ground),
-                _line('Vous gagnez', '+${q.points} points', color: Ola.green),
+                _line('Vous gagnez', '+${q.points} points', color: Ola.brand),
               ]),
             ),
           ),

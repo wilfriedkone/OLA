@@ -28,22 +28,22 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
   '.png': 'image/png', '.otf': 'font/otf', '.ttf': 'font/ttf', '.css': 'text/css', '.ico': 'image/x-icon', '.symbols': 'text/plain' };
 
 const page = (title, body) => `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title}</title><style>body{font-family:system-ui,sans-serif;margin:0;padding:24px 16px;background:#F4F5F0;color:#13201A}main{max-width:520px;margin:auto}
-h1{font-size:26px;margin:0 0 6px}a.app{display:block;padding:18px;margin:12px 0;border-radius:16px;background:#0B5D4B;color:#fff;text-decoration:none;font-weight:700;font-size:18px}
-a.app.client{background:#F2A516;color:#13201A}.card{background:#fff;border-radius:14px;padding:14px 16px;margin:12px 0}code{font-size:16px;font-weight:700}
-.sms{background:#fff;border-radius:12px;padding:12px 14px;margin:8px 0}.code{font-size:22px;font-weight:800;letter-spacing:2px;color:#0B5D4B}.muted{color:#4A5A52;font-size:14px}</style></head><body><main>${body}</main></body></html>`;
+<title>${title}</title><style>body{font-family:system-ui,sans-serif;margin:0;padding:24px 16px;background:#F3F6FB;color:#14213D}main{max-width:520px;margin:auto}
+h1{font-size:26px;margin:0 0 6px}a.app{display:block;padding:18px;margin:12px 0;border-radius:16px;background:#1F4A9E;color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+a.app.client{background:#F38B23;color:#14213D}.card{background:#fff;border-radius:14px;padding:14px 16px;margin:12px 0}code{font-size:16px;font-weight:700}
+.sms{background:#fff;border-radius:12px;padding:12px 14px;margin:8px 0}.code{font-size:22px;font-weight:800;letter-spacing:2px;color:#1F4A9E}.muted{color:#4C5770;font-size:14px}</style></head><body><main>${body}</main></body></html>`;
 
 function home(res) {
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-  res.end(page('OLA STATION démo', `
-<h1>OLA STATION · démonstration</h1><p class="muted">Station Ola Latrie de test. Prix, points et cadeaux d'exemple.</p>
+  res.end(page('OLA CLUB démo', `
+<h1>OLA CLUB · démonstration</h1><p class="muted">Station Ola Latrie de test. Prix, points et cadeaux d'exemple.</p>
 <a class="app" href="/pompiste/">App pompiste →</a>
 <div class="card"><b>Pompistes</b><br>Yao : code <code>104</code>, PIN <code>2580</code><br>Mariam : code <code>105</code>, PIN <code>3691</code></div>
 <a class="app client" href="/client/">App client →</a>
 <div class="card"><b>Clientes et clients de test</b> (code secret <code>4827</code>)<br>Awa : <code>07 08 45 12 12</code><br>Kouadio : <code>05 66 77 88 99</code><br>Ou inscrivez un nouveau numéro.</div>
-<a class="app" style="background:#13201A" href="/admin/">Back-office du gérant →</a>
+<a class="app" style="background:#14213D" href="/admin/">Back-office du gérant →</a>
 <div class="card"><b>Gérant</b> : <code>07 00 00 01 00</code>, mot de passe <code>Gerant-Latrie-2026</code></div>
-<a class="app" style="background:#2B6CB0" href="/sms">Codes SMS reçus →</a>
+<a class="app" style="background:#0E7FB8" href="/sms">Codes SMS reçus →</a>
 <p class="muted">Les SMS ne partent pas encore pour de vrai : les codes de connexion s'affichent sur la page « Codes SMS ».</p>`));
 }
 
@@ -96,4 +96,4 @@ http.createServer((req, res) => {
   }
   res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
   res.end('Page introuvable');
-}).listen(PORT, () => console.log(`Démo OLA STATION : http://localhost:${PORT}/`));
+}).listen(PORT, () => console.log(`Démo OLA CLUB : http://localhost:${PORT}/`));

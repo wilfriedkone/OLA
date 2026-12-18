@@ -1,11 +1,11 @@
 {
-    "name": "ola_pompiste",
-    "short_name": "ola_pompiste",
+    "name": "OLA CLUB Pompiste",
+    "short_name": "OLA CLUB Pompiste",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "App pompiste OLA STATION",
+    "background_color": "#1F4A9E",
+    "theme_color": "#1F4A9E",
+    "description": "App pompiste OLA CLUB",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

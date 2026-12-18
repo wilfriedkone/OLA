@@ -46,8 +46,8 @@ export function DailyChart({ data }: { data: DayPoint[] }) {
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Litres de carburant enregistrés pour des clients, par jour">
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={pad.left} x2={W - pad.right} y1={y(t)} y2={y(t)} stroke={t === 0 ? '#C9D0C6' : '#EEF0EB'} strokeWidth={1} />
-            <text x={pad.left - 8} y={y(t) + 4} textAnchor="end" fontSize={13} fill="#4A5A52" className="tabular">
+            <line x1={pad.left} x2={W - pad.right} y1={y(t)} y2={y(t)} stroke={t === 0 ? '#C6CEDD' : '#ECEFF5'} strokeWidth={1} />
+            <text x={pad.left - 8} y={y(t) + 4} textAnchor="end" fontSize={13} fill="#4C5770" className="tabular">
               {fmtInt(t)}
             </text>
           </g>
@@ -60,9 +60,9 @@ export function DailyChart({ data }: { data: DayPoint[] }) {
           const path = bh > 0 ? `M${x},${yTop + bh} V${yTop + r} Q${x},${yTop} ${x + r},${yTop} H${x + barW - r} Q${x + barW},${yTop} ${x + barW},${yTop + r} V${yTop + bh} Z` : '';
           return (
             <g key={d.day}>
-              {path && <path d={path} fill={hover === i ? '#07402F' : '#0B5D4B'} />}
+              {path && <path d={path} fill={hover === i ? '#163675' : '#1F4A9E'} />}
               {i % labelEvery === 0 && (
-                <text x={pad.left + i * slot + slot / 2} y={H - 8} textAnchor="middle" fontSize={13} fill="#4A5A52">
+                <text x={pad.left + i * slot + slot / 2} y={H - 8} textAnchor="middle" fontSize={13} fill="#4C5770">
                   {fmtDay(d.day)}
                 </text>
               )}

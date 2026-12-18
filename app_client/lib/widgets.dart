@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'theme.dart';
 
 class BigButton extends StatelessWidget {
-  const BigButton({super.key, required this.label, required this.onPressed, this.busy = false, this.color = Ola.green});
+  const BigButton({super.key, required this.label, required this.onPressed, this.busy = false, this.color = Ola.brand});
   final String label;
   final VoidCallback? onPressed;
   final bool busy;

@@ -67,7 +67,7 @@ export default function OffresPage() {
               {a.hasClaimableGift && <Badge tone="amber">Cadeau à l’accueil · {a.claims} remis</Badge>}
             </div>
             <h2 className="mt-2 font-display text-xl font-extrabold">{a.title}</h2>
-            {a.startsAt && <p className="text-sm font-bold text-[#9A6A00]">{fmtDateTime(a.startsAt)}</p>}
+            {a.startsAt && <p className="text-sm font-bold text-ola-accent-text">{fmtDateTime(a.startsAt)}</p>}
             <p className="mt-1 text-sm">{a.body}</p>
             {a.conditions && <p className="mt-1 text-xs text-ola-muted">{a.conditions}</p>}
             {a.status !== 'ARCHIVED' && (
@@ -169,14 +169,14 @@ function AnnouncementFields({ current, tiers, onClose, onSaved }: { current: Ann
         <div className="flex flex-wrap gap-3">
           {tiers.map((t) => (
             <label key={t.rank} className="flex items-center gap-2 text-sm">
-              <input type="checkbox" checked={ranks.includes(t.rank)} onChange={(e) => setRanks(e.target.checked ? [...ranks, t.rank] : ranks.filter((r) => r !== t.rank))} className="h-4 w-4 accent-ola-green" />
+              <input type="checkbox" checked={ranks.includes(t.rank)} onChange={(e) => setRanks(e.target.checked ? [...ranks, t.rank] : ranks.filter((r) => r !== t.rank))} className="h-4 w-4 accent-ola-brand" />
               {t.name}
             </label>
           ))}
         </div>
       </fieldset>
       <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={gift} onChange={(e) => setGift(e.target.checked)} className="h-4 w-4 accent-ola-green" />
+        <input type="checkbox" checked={gift} onChange={(e) => setGift(e.target.checked)} className="h-4 w-4 accent-ola-brand" />
         Un cadeau est remis à l’accueil (une fois par client)
       </label>
       {error && <ErrorBox message={error} />}

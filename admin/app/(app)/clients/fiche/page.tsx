@@ -56,7 +56,7 @@ function Fiche() {
   return (
     <>
       <p className="mb-2 text-sm">
-        <Link href="/clients/" className="font-bold text-ola-green hover:underline">
+        <Link href="/clients/" className="font-bold text-ola-brand hover:underline">
           ← Clients
         </Link>
       </p>
@@ -79,8 +79,8 @@ function Fiche() {
           />
           {actionError && <ErrorBox message={actionError} />}
           <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <div className="rounded-2xl bg-ola-green p-4 text-white">
-              <p className="text-sm text-[#CFE3DB]">Solde</p>
+            <div className="rounded-2xl bg-ola-brand p-4 text-white">
+              <p className="text-sm text-[#CDDAF0]">Solde</p>
               <p className="tabular text-[28px] font-extrabold">{fmtInt(c.pointsBalance)} pts</p>
             </div>
             <div className="rounded-2xl bg-white p-4">
@@ -151,7 +151,7 @@ function Fiche() {
                         <div className="text-xs text-ola-muted">{fmtDateTime(e.createdAt)}</div>
                       </span>
                       <span className="tabular text-right">
-                        <b className={e.delta < 0 ? 'text-ola-red' : 'text-ola-green'}>
+                        <b className={e.delta < 0 ? 'text-ola-red' : 'text-ola-brand'}>
                           {e.delta > 0 ? '+' : ''}
                           {e.delta}
                         </b>
